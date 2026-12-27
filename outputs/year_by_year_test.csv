@@ -1,0 +1,37 @@
+rule,year,tagged,big_leaks,covered
+Most leaks,2015,Valves; Pumps; Rust inside pipe,22,4
+Most leaks,2016,Valves; Pumps; Rust inside pipe,35,6
+Most leaks,2017,Valves; Pumps; Rust inside pipe,30,5
+Most leaks,2018,Valves; Pumps; Rust inside pipe,35,10
+Most leaks,2019,Valves; Pumps; Rust inside pipe,28,6
+Most leaks,2020,Valves; Pumps; Rust inside pipe,29,4
+Most leaks,2021,Valves; Pumps; Rust inside pipe,21,4
+Most leaks,2022,Valves; Pumps; Rust inside pipe,23,4
+Most leaks,2023,Valves; Pumps; Rust inside pipe,29,6
+Most leaks,2024,Valves; Pumps; Rust inside pipe,20,3
+Most leaks,2025,Valves; Pumps; Rust inside pipe,26,6
+Most leaks,2026,Valves; Pumps; Rust inside pipe,19,4
+Most big leaks,2015,Digging damage; Rust inside pipe; Rust outside pipe,22,5
+Most big leaks,2016,Digging damage; Rust outside pipe; Cracks and old seams,35,9
+Most big leaks,2017,Digging damage; Cracks and old seams; Rust outside pipe,30,12
+Most big leaks,2018,Digging damage; Rust outside pipe; Cracks and old seams,35,13
+Most big leaks,2019,Digging damage; Rust outside pipe; Rust inside pipe,28,16
+Most big leaks,2020,Digging damage; Rust outside pipe; Rust inside pipe,29,10
+Most big leaks,2021,Digging damage; Rust outside pipe; Rust inside pipe,21,9
+Most big leaks,2022,Digging damage; Rust outside pipe; Rust inside pipe,23,8
+Most big leaks,2023,Digging damage; Rust outside pipe; Rust inside pipe,29,10
+Most big leaks,2024,Digging damage; Rust outside pipe; Rust inside pipe,20,4
+Most big leaks,2025,Digging damage; Rust outside pipe; Rust inside pipe,26,10
+Most big leaks,2026,Rust outside pipe; Digging damage; Rust inside pipe,19,9
+Highest total cost,2015,Cracks and old seams; Rust outside pipe; Digging damage,22,6
+Highest total cost,2016,Cracks and old seams; Rust outside pipe; Digging damage,35,9
+Highest total cost,2017,Cracks and old seams; Rust outside pipe; Digging damage,30,12
+Highest total cost,2018,Cracks and old seams; Rust outside pipe; Digging damage,35,13
+Highest total cost,2019,Cracks and old seams; Rust outside pipe; Digging damage,28,13
+Highest total cost,2020,Cracks and old seams; Rust outside pipe; Digging damage,29,13
+Highest total cost,2021,Cracks and old seams; Rust outside pipe; Digging damage,21,5
+Highest total cost,2022,Cracks and old seams; Rust outside pipe; Digging damage,23,7
+Highest total cost,2023,Cracks and old seams; Poor welds and fitting; Rust outside pipe,29,6
+Highest total cost,2024,Cracks and old seams; Poor welds and fitting; Rust outside pipe,20,5
+Highest total cost,2025,Cracks and old seams; Poor welds and fitting; Rust outside pipe,26,11
+Highest total cost,2026,Cracks and old seams; Poor welds and fitting; Rust outside pipe,19,3

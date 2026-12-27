@@ -1,0 +1,1558 @@
+{
+ "accidents": 6083,
+ "years": [
+  2010,
+  2026
+ ],
+ "big": 478,
+ "total_cost": 5539510706,
+ "typical_cost": 34456,
+ "top_two_cost": 1771367736,
+ "groups": [
+  {
+   "group": "Digging damage",
+   "leaks": 200,
+   "big_leaks": 62,
+   "chance_big": 0.31,
+   "typical_cost": 373853,
+   "total_cost": 312680466,
+   "barrels": 248954,
+   "can_inspect": true
+  },
+  {
+   "group": "Rust outside pipe",
+   "leaks": 374,
+   "big_leaks": 60,
+   "chance_big": 0.1604,
+   "typical_cost": 148656,
+   "total_cost": 521927206,
+   "barrels": 96479,
+   "can_inspect": true
+  },
+  {
+   "group": "Rust inside pipe",
+   "leaks": 573,
+   "big_leaks": 52,
+   "chance_big": 0.0908,
+   "typical_cost": 59667,
+   "total_cost": 244094459,
+   "barrels": 58242,
+   "can_inspect": true
+  },
+  {
+   "group": "Tanks",
+   "leaks": 485,
+   "big_leaks": 46,
+   "chance_big": 0.0948,
+   "typical_cost": 74730,
+   "total_cost": 251716747,
+   "barrels": 107872,
+   "can_inspect": true
+  },
+  {
+   "group": "Cracks and old seams",
+   "leaks": 155,
+   "big_leaks": 44,
+   "chance_big": 0.2839,
+   "typical_cost": 389130,
+   "total_cost": 1802054295,
+   "barrels": 195656,
+   "can_inspect": true
+  },
+  {
+   "group": "Poor welds and fitting",
+   "leaks": 235,
+   "big_leaks": 34,
+   "chance_big": 0.1447,
+   "typical_cost": 150000,
+   "total_cost": 867208328,
+   "barrels": 128000,
+   "can_inspect": true
+  },
+  {
+   "group": "Valves",
+   "leaks": 1018,
+   "big_leaks": 27,
+   "chance_big": 0.0265,
+   "typical_cost": 18768,
+   "total_cost": 168857513,
+   "barrels": 92449,
+   "can_inspect": true
+  },
+  {
+   "group": "Flanges",
+   "leaks": 317,
+   "big_leaks": 17,
+   "chance_big": 0.0536,
+   "typical_cost": 26013,
+   "total_cost": 164437443,
+   "barrels": 32531,
+   "can_inspect": true
+  },
+  {
+   "group": "Pumps",
+   "leaks": 628,
+   "big_leaks": 12,
+   "chance_big": 0.0191,
+   "typical_cost": 15802,
+   "total_cost": 63588657,
+   "barrels": 17996,
+   "can_inspect": true
+  },
+  {
+   "group": "Small tubing and instruments",
+   "leaks": 348,
+   "big_leaks": 11,
+   "chance_big": 0.0316,
+   "typical_cost": 9595,
+   "total_cost": 105296334,
+   "barrels": 12445,
+   "can_inspect": true
+  },
+  {
+   "group": "Sumps",
+   "leaks": 218,
+   "big_leaks": 4,
+   "chance_big": 0.0183,
+   "typical_cost": 14238,
+   "total_cost": 22635512,
+   "barrels": 5924,
+   "can_inspect": true
+  },
+  {
+   "group": "Pig traps",
+   "leaks": 179,
+   "big_leaks": 2,
+   "chance_big": 0.0112,
+   "typical_cost": 6423,
+   "total_cost": 12628955,
+   "barrels": 11794,
+   "can_inspect": true
+  },
+  {
+   "group": "Other pipe leaks",
+   "leaks": 188,
+   "big_leaks": 57,
+   "chance_big": 0.3032,
+   "typical_cost": 221822,
+   "total_cost": 501577534,
+   "barrels": 234836,
+   "can_inspect": false
+  },
+  {
+   "group": "Other parts",
+   "leaks": 1103,
+   "big_leaks": 39,
+   "chance_big": 0.0354,
+   "typical_cost": 17023,
+   "total_cost": 237613816,
+   "barrels": 117197,
+   "can_inspect": false
+  },
+  {
+   "group": "Other weld leaks",
+   "leaks": 62,
+   "big_leaks": 11,
+   "chance_big": 0.1774,
+   "typical_cost": 131732,
+   "total_cost": 263193441,
+   "barrels": 31023,
+   "can_inspect": false
+  }
+ ],
+ "once": {
+  "big": 317,
+  "leaks": 4167,
+  "rules": {
+   "common": {
+    "pick": [
+     "Valves",
+     "Pumps",
+     "Rust inside pipe"
+    ],
+    "covered": 62
+   },
+   "big": {
+    "pick": [
+     "Digging damage",
+     "Rust inside pipe",
+     "Rust outside pipe"
+    ],
+    "covered": 117
+   },
+   "cost": {
+    "pick": [
+     "Cracks and old seams",
+     "Rust outside pipe",
+     "Digging damage"
+    ],
+    "covered": 109
+   }
+  },
+  "by_year": {
+   "Pumps": {
+    "2015": [
+     40,
+     1
+    ],
+    "2016": [
+     49,
+     3
+    ],
+    "2017": [
+     38,
+     0
+    ],
+    "2018": [
+     34,
+     2
+    ],
+    "2019": [
+     39,
+     1
+    ],
+    "2020": [
+     37,
+     1
+    ],
+    "2021": [
+     35,
+     0
+    ],
+    "2022": [
+     24,
+     0
+    ],
+    "2023": [
+     33,
+     1
+    ],
+    "2024": [
+     30,
+     0
+    ],
+    "2025": [
+     25,
+     1
+    ],
+    "2026": [
+     29,
+     0
+    ]
+   },
+   "Valves": {
+    "2015": [
+     89,
+     2
+    ],
+    "2016": [
+     75,
+     2
+    ],
+    "2017": [
+     74,
+     2
+    ],
+    "2018": [
+     76,
+     3
+    ],
+    "2019": [
+     62,
+     0
+    ],
+    "2020": [
+     57,
+     0
+    ],
+    "2021": [
+     52,
+     0
+    ],
+    "2022": [
+     49,
+     2
+    ],
+    "2023": [
+     39,
+     1
+    ],
+    "2024": [
+     33,
+     2
+    ],
+    "2025": [
+     42,
+     2
+    ],
+    "2026": [
+     37,
+     2
+    ]
+   },
+   "Tanks": {
+    "2015": [
+     39,
+     3
+    ],
+    "2016": [
+     40,
+     2
+    ],
+    "2017": [
+     37,
+     4
+    ],
+    "2018": [
+     44,
+     4
+    ],
+    "2019": [
+     48,
+     3
+    ],
+    "2020": [
+     36,
+     3
+    ],
+    "2021": [
+     37,
+     3
+    ],
+    "2022": [
+     17,
+     0
+    ],
+    "2023": [
+     24,
+     4
+    ],
+    "2024": [
+     23,
+     4
+    ],
+    "2025": [
+     21,
+     4
+    ],
+    "2026": [
+     22,
+     1
+    ]
+   },
+   "Flanges": {
+    "2015": [
+     27,
+     0
+    ],
+    "2016": [
+     30,
+     1
+    ],
+    "2017": [
+     16,
+     2
+    ],
+    "2018": [
+     30,
+     1
+    ],
+    "2019": [
+     24,
+     1
+    ],
+    "2020": [
+     14,
+     0
+    ],
+    "2021": [
+     17,
+     0
+    ],
+    "2022": [
+     23,
+     0
+    ],
+    "2023": [
+     17,
+     3
+    ],
+    "2024": [
+     15,
+     0
+    ],
+    "2025": [
+     8,
+     0
+    ],
+    "2026": [
+     8,
+     0
+    ]
+   },
+   "Small tubing and instruments": {
+    "2015": [
+     30,
+     1
+    ],
+    "2016": [
+     17,
+     2
+    ],
+    "2017": [
+     29,
+     0
+    ],
+    "2018": [
+     22,
+     0
+    ],
+    "2019": [
+     23,
+     0
+    ],
+    "2020": [
+     16,
+     1
+    ],
+    "2021": [
+     20,
+     2
+    ],
+    "2022": [
+     19,
+     0
+    ],
+    "2023": [
+     19,
+     2
+    ],
+    "2024": [
+     26,
+     0
+    ],
+    "2025": [
+     18,
+     0
+    ],
+    "2026": [
+     12,
+     0
+    ]
+   },
+   "Sumps": {
+    "2015": [
+     19,
+     0
+    ],
+    "2016": [
+     12,
+     0
+    ],
+    "2017": [
+     24,
+     0
+    ],
+    "2018": [
+     14,
+     2
+    ],
+    "2019": [
+     9,
+     0
+    ],
+    "2020": [
+     12,
+     0
+    ],
+    "2021": [
+     12,
+     0
+    ],
+    "2022": [
+     7,
+     0
+    ],
+    "2023": [
+     8,
+     1
+    ],
+    "2024": [
+     12,
+     0
+    ],
+    "2025": [
+     6,
+     0
+    ],
+    "2026": [
+     5,
+     0
+    ]
+   },
+   "Pig traps": {
+    "2015": [
+     5,
+     0
+    ],
+    "2016": [
+     15,
+     0
+    ],
+    "2017": [
+     11,
+     0
+    ],
+    "2018": [
+     12,
+     0
+    ],
+    "2019": [
+     9,
+     0
+    ],
+    "2020": [
+     8,
+     1
+    ],
+    "2021": [
+     6,
+     0
+    ],
+    "2022": [
+     9,
+     0
+    ],
+    "2023": [
+     11,
+     0
+    ],
+    "2024": [
+     12,
+     0
+    ],
+    "2025": [
+     9,
+     0
+    ],
+    "2026": [
+     10,
+     0
+    ]
+   },
+   "Rust inside pipe": {
+    "2015": [
+     38,
+     1
+    ],
+    "2016": [
+     36,
+     1
+    ],
+    "2017": [
+     34,
+     3
+    ],
+    "2018": [
+     22,
+     5
+    ],
+    "2019": [
+     32,
+     5
+    ],
+    "2020": [
+     21,
+     3
+    ],
+    "2021": [
+     42,
+     4
+    ],
+    "2022": [
+     35,
+     2
+    ],
+    "2023": [
+     39,
+     4
+    ],
+    "2024": [
+     41,
+     1
+    ],
+    "2025": [
+     32,
+     3
+    ],
+    "2026": [
+     28,
+     2
+    ]
+   },
+   "Rust outside pipe": {
+    "2015": [
+     42,
+     3
+    ],
+    "2016": [
+     28,
+     2
+    ],
+    "2017": [
+     24,
+     5
+    ],
+    "2018": [
+     15,
+     3
+    ],
+    "2019": [
+     20,
+     5
+    ],
+    "2020": [
+     13,
+     2
+    ],
+    "2021": [
+     25,
+     4
+    ],
+    "2022": [
+     15,
+     5
+    ],
+    "2023": [
+     26,
+     3
+    ],
+    "2024": [
+     15,
+     2
+    ],
+    "2025": [
+     15,
+     6
+    ],
+    "2026": [
+     14,
+     2
+    ]
+   },
+   "Cracks and old seams": {
+    "2015": [
+     7,
+     2
+    ],
+    "2016": [
+     15,
+     4
+    ],
+    "2017": [
+     10,
+     1
+    ],
+    "2018": [
+     10,
+     2
+    ],
+    "2019": [
+     4,
+     2
+    ],
+    "2020": [
+     10,
+     6
+    ],
+    "2021": [
+     6,
+     0
+    ],
+    "2022": [
+     7,
+     1
+    ],
+    "2023": [
+     8,
+     2
+    ],
+    "2024": [
+     4,
+     2
+    ],
+    "2025": [
+     11,
+     3
+    ],
+    "2026": [
+     4,
+     1
+    ]
+   },
+   "Poor welds and fitting": {
+    "2015": [
+     22,
+     3
+    ],
+    "2016": [
+     18,
+     7
+    ],
+    "2017": [
+     21,
+     2
+    ],
+    "2018": [
+     13,
+     2
+    ],
+    "2019": [
+     9,
+     0
+    ],
+    "2020": [
+     12,
+     3
+    ],
+    "2021": [
+     12,
+     2
+    ],
+    "2022": [
+     14,
+     6
+    ],
+    "2023": [
+     6,
+     1
+    ],
+    "2024": [
+     10,
+     1
+    ],
+    "2025": [
+     9,
+     2
+    ],
+    "2026": [
+     5,
+     0
+    ]
+   },
+   "Digging damage": {
+    "2015": [
+     17,
+     1
+    ],
+    "2016": [
+     8,
+     3
+    ],
+    "2017": [
+     18,
+     6
+    ],
+    "2018": [
+     20,
+     8
+    ],
+    "2019": [
+     10,
+     6
+    ],
+    "2020": [
+     12,
+     5
+    ],
+    "2021": [
+     7,
+     1
+    ],
+    "2022": [
+     4,
+     1
+    ],
+    "2023": [
+     10,
+     3
+    ],
+    "2024": [
+     5,
+     1
+    ],
+    "2025": [
+     8,
+     1
+    ],
+    "2026": [
+     7,
+     5
+    ]
+   },
+   "Other pipe leaks": {
+    "2015": [
+     9,
+     3
+    ],
+    "2016": [
+     13,
+     6
+    ],
+    "2017": [
+     13,
+     2
+    ],
+    "2018": [
+     11,
+     2
+    ],
+    "2019": [
+     10,
+     4
+    ],
+    "2020": [
+     4,
+     1
+    ],
+    "2021": [
+     5,
+     2
+    ],
+    "2022": [
+     11,
+     3
+    ],
+    "2023": [
+     8,
+     2
+    ],
+    "2024": [
+     14,
+     4
+    ],
+    "2025": [
+     6,
+     1
+    ],
+    "2026": [
+     18,
+     3
+    ]
+   },
+   "Other weld leaks": {
+    "2015": [
+     1,
+     1
+    ],
+    "2016": [
+     4,
+     0
+    ],
+    "2017": [
+     4,
+     0
+    ],
+    "2018": [
+     4,
+     1
+    ],
+    "2019": [
+     2,
+     0
+    ],
+    "2020": [
+     7,
+     2
+    ],
+    "2021": [
+     4,
+     2
+    ],
+    "2022": [
+     3,
+     1
+    ],
+    "2023": [
+     1,
+     0
+    ],
+    "2024": [
+     2,
+     0
+    ],
+    "2025": [
+     2,
+     0
+    ],
+    "2026": [
+     3,
+     0
+    ]
+   },
+   "Other parts": {
+    "2015": [
+     75,
+     1
+    ],
+    "2016": [
+     60,
+     2
+    ],
+    "2017": [
+     62,
+     3
+    ],
+    "2018": [
+     78,
+     0
+    ],
+    "2019": [
+     83,
+     1
+    ],
+    "2020": [
+     73,
+     1
+    ],
+    "2021": [
+     67,
+     1
+    ],
+    "2022": [
+     58,
+     2
+    ],
+    "2023": [
+     50,
+     2
+    ],
+    "2024": [
+     45,
+     3
+    ],
+    "2025": [
+     57,
+     3
+    ],
+    "2026": [
+     52,
+     3
+    ]
+   }
+  }
+ },
+ "walk": {
+  "common": {
+   "covered": 62,
+   "big": 317,
+   "years": [
+    {
+     "year": 2015,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 22
+    },
+    {
+     "year": 2016,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 6,
+     "big": 35
+    },
+    {
+     "year": 2017,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 5,
+     "big": 30
+    },
+    {
+     "year": 2018,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 10,
+     "big": 35
+    },
+    {
+     "year": 2019,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 6,
+     "big": 28
+    },
+    {
+     "year": 2020,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 29
+    },
+    {
+     "year": 2021,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 21
+    },
+    {
+     "year": 2022,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 23
+    },
+    {
+     "year": 2023,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 6,
+     "big": 29
+    },
+    {
+     "year": 2024,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 3,
+     "big": 20
+    },
+    {
+     "year": 2025,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 6,
+     "big": 26
+    },
+    {
+     "year": 2026,
+     "pick": [
+      "Valves",
+      "Pumps",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 19
+    }
+   ]
+  },
+  "big": {
+   "covered": 115,
+   "big": 317,
+   "years": [
+    {
+     "year": 2015,
+     "pick": [
+      "Digging damage",
+      "Rust inside pipe",
+      "Rust outside pipe"
+     ],
+     "covered": 5,
+     "big": 22
+    },
+    {
+     "year": 2016,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Cracks and old seams"
+     ],
+     "covered": 9,
+     "big": 35
+    },
+    {
+     "year": 2017,
+     "pick": [
+      "Digging damage",
+      "Cracks and old seams",
+      "Rust outside pipe"
+     ],
+     "covered": 12,
+     "big": 30
+    },
+    {
+     "year": 2018,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Cracks and old seams"
+     ],
+     "covered": 13,
+     "big": 35
+    },
+    {
+     "year": 2019,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 16,
+     "big": 28
+    },
+    {
+     "year": 2020,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 10,
+     "big": 29
+    },
+    {
+     "year": 2021,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 9,
+     "big": 21
+    },
+    {
+     "year": 2022,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 8,
+     "big": 23
+    },
+    {
+     "year": 2023,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 10,
+     "big": 29
+    },
+    {
+     "year": 2024,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 4,
+     "big": 20
+    },
+    {
+     "year": 2025,
+     "pick": [
+      "Digging damage",
+      "Rust outside pipe",
+      "Rust inside pipe"
+     ],
+     "covered": 10,
+     "big": 26
+    },
+    {
+     "year": 2026,
+     "pick": [
+      "Rust outside pipe",
+      "Digging damage",
+      "Rust inside pipe"
+     ],
+     "covered": 9,
+     "big": 19
+    }
+   ]
+  },
+  "cost": {
+   "covered": 103,
+   "big": 317,
+   "years": [
+    {
+     "year": 2015,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 6,
+     "big": 22
+    },
+    {
+     "year": 2016,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 9,
+     "big": 35
+    },
+    {
+     "year": 2017,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 12,
+     "big": 30
+    },
+    {
+     "year": 2018,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 13,
+     "big": 35
+    },
+    {
+     "year": 2019,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 13,
+     "big": 28
+    },
+    {
+     "year": 2020,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 13,
+     "big": 29
+    },
+    {
+     "year": 2021,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 5,
+     "big": 21
+    },
+    {
+     "year": 2022,
+     "pick": [
+      "Cracks and old seams",
+      "Rust outside pipe",
+      "Digging damage"
+     ],
+     "covered": 7,
+     "big": 23
+    },
+    {
+     "year": 2023,
+     "pick": [
+      "Cracks and old seams",
+      "Poor welds and fitting",
+      "Rust outside pipe"
+     ],
+     "covered": 6,
+     "big": 29
+    },
+    {
+     "year": 2024,
+     "pick": [
+      "Cracks and old seams",
+      "Poor welds and fitting",
+      "Rust outside pipe"
+     ],
+     "covered": 5,
+     "big": 20
+    },
+    {
+     "year": 2025,
+     "pick": [
+      "Cracks and old seams",
+      "Poor welds and fitting",
+      "Rust outside pipe"
+     ],
+     "covered": 11,
+     "big": 26
+    },
+    {
+     "year": 2026,
+     "pick": [
+      "Cracks and old seams",
+      "Poor welds and fitting",
+      "Rust outside pipe"
+     ],
+     "covered": 3,
+     "big": 19
+    }
+   ]
+  }
+ },
+ "grid": [
+  {
+   "list": "12 plain groups",
+   "tags": 3,
+   "big_leak_usd": 250000,
+   "big_leaks": 843,
+   "common": 211,
+   "big": 281,
+   "cost": 218
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 3,
+   "big_leak_usd": 500000,
+   "big_leaks": 540,
+   "common": 111,
+   "big": 191,
+   "cost": 160
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 3,
+   "big_leak_usd": 1000000,
+   "big_leaks": 317,
+   "common": 62,
+   "big": 115,
+   "cost": 103
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 3,
+   "big_leak_usd": 2000000,
+   "big_leaks": 177,
+   "common": 25,
+   "big": 66,
+   "cost": 63
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 3,
+   "big_leak_usd": 5000000,
+   "big_leaks": 80,
+   "common": 9,
+   "big": 33,
+   "cost": 34
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 5,
+   "big_leak_usd": 250000,
+   "big_leaks": 843,
+   "common": 422,
+   "big": 442,
+   "cost": 380
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 5,
+   "big_leak_usd": 500000,
+   "big_leaks": 540,
+   "common": 251,
+   "big": 297,
+   "cost": 263
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 5,
+   "big_leak_usd": 1000000,
+   "big_leaks": 317,
+   "common": 137,
+   "big": 178,
+   "cost": 164
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 5,
+   "big_leak_usd": 2000000,
+   "big_leaks": 177,
+   "common": 64,
+   "big": 84,
+   "cost": 92
+  },
+  {
+   "list": "12 plain groups",
+   "tags": 5,
+   "big_leak_usd": 5000000,
+   "big_leaks": 80,
+   "common": 26,
+   "big": 43,
+   "cost": 41
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 3,
+   "big_leak_usd": 250000,
+   "big_leaks": 843,
+   "common": 227,
+   "big": 241,
+   "cost": 148
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 3,
+   "big_leak_usd": 500000,
+   "big_leaks": 540,
+   "common": 146,
+   "big": 167,
+   "cost": 106
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 3,
+   "big_leak_usd": 1000000,
+   "big_leaks": 317,
+   "common": 82,
+   "big": 102,
+   "cost": 66
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 3,
+   "big_leak_usd": 2000000,
+   "big_leaks": 177,
+   "common": 39,
+   "big": 50,
+   "cost": 39
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 3,
+   "big_leak_usd": 5000000,
+   "big_leaks": 80,
+   "common": 15,
+   "big": 21,
+   "cost": 22
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 5,
+   "big_leak_usd": 250000,
+   "big_leaks": 843,
+   "common": 261,
+   "big": 317,
+   "cost": 278
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 5,
+   "big_leak_usd": 500000,
+   "big_leaks": 540,
+   "common": 159,
+   "big": 220,
+   "cost": 189
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 5,
+   "big_leak_usd": 1000000,
+   "big_leaks": 317,
+   "common": 88,
+   "big": 120,
+   "cost": 113
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 5,
+   "big_leak_usd": 2000000,
+   "big_leaks": 177,
+   "common": 42,
+   "big": 66,
+   "cost": 57
+  },
+  {
+   "list": "Equipment and cause pairs",
+   "tags": 5,
+   "big_leak_usd": 5000000,
+   "big_leaks": 80,
+   "common": 17,
+   "big": 29,
+   "cost": 27
+  }
+ ],
+ "scans": {
+  "answered": 858,
+  "scanned": 296,
+  "dated": 246,
+  "within_3": 188,
+  "same_year": 83,
+  "gaps": {
+   "0": 83,
+   "1": 46,
+   "2": 34,
+   "3": 25,
+   "4": 29,
+   "5": 10,
+   "6": 5,
+   "7": 3,
+   "8": 1,
+   "9": 2,
+   "10": 4,
+   "12": 2,
+   "13": 1,
+   "14": 1
+  }
+ },
+ "ages": {
+  "equipment": {
+   "leaks": 2770,
+   "known": 1791,
+   "middle": 6,
+   "first_2_years": 610,
+   "bands": [
+    610,
+    518,
+    238,
+    260,
+    165
+   ]
+  },
+  "rusted_pipe": {
+   "leaks": 947,
+   "known": 706,
+   "middle": 41.0,
+   "first_2_years": 21,
+   "bands": [
+    21,
+    150,
+    88,
+    163,
+    284
+   ]
+  }
+ }
+}
