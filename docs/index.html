@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Round: which equipment would you inspect first?</title>
+<meta name="description" content="A rainy pipe yard, a torch and three inspection tags. Hang them, then watch 12 years of real leaks.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;900&display=swap">
+<style>
+:root{--ink:#17323a;--zinc:#e4e9e8;--tag:#f3e2b3;--red:#c8371b;--night:#0a1420;--lamp:#ffb35c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zinc);color:var(--ink);font:18px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2,.big{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+#yard{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#0a1830,#23385a 38%,#1a2430 40%,#0b1118);color:#fff}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#yard::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:34%;background:linear-gradient(#08111dd9,#08111d80 45%,transparent);pointer-events:none}
+.no #gl{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.no .sr{position:static;width:auto;height:auto;clip-path:none;font-size:4rem;padding:110px 30px 0}
+nav{position:absolute;z-index:5;right:26px;top:20px;display:flex;gap:22px;font-weight:600;font-size:1rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+#ask{position:absolute;z-index:3;left:28px;top:18px;max-width:31em;text-shadow:0 1px 8px #000a}
+#ask p{margin:0}#ask .q{font-size:clamp(1.25rem,1.9vw,1.65rem);font-weight:600;line-height:1.25}
+#ask .s{margin-top:.35em;font-size:1rem;color:#d3dfe8}
+#tags button{position:absolute;z-index:4;left:0;top:0;min-height:38px;padding:6px 14px 7px 32px;font-weight:700;font-size:1.02rem;line-height:1.15;color:#2a2110;background:radial-gradient(circle at 17px 50%,#1b2530 0 4.5px,#b98d3b 5px 6.5px,transparent 7px),var(--tag);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 72%,0 28%);white-space:nowrap;text-align:left}
+#tags button:hover{background-color:#fff0c4}
+#tags button[aria-pressed=true]{background-color:var(--red);color:#fff}
+#tags button:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #17323a}
+#tags i{font-style:normal;font-weight:700;margin-left:.55em;font-variant-numeric:tabular-nums}
+.run #tags button,.end #tags button{pointer-events:none}
+.end #tags button[aria-pressed=false]{background-color:#cdd5d6}
+#go{position:absolute;z-index:4;right:28px;bottom:26px;white-space:nowrap}
+.btn{background:var(--lamp);color:#1d1406;font-weight:700;font-size:1.12rem;padding:13px 26px;text-decoration:none;display:inline-block;border-radius:4px}
+.btn:hover{background:#ffc986}.btn[disabled]{background:#26343fdd;color:#fff;cursor:default}
+.alt{font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+#clock{position:absolute;z-index:3;left:28px;top:12px;pointer-events:none;text-shadow:0 2px 14px #000c}
+#clock .big{font-size:clamp(5rem,13vw,11rem);line-height:.8;font-variant-numeric:tabular-nums}
+#clock p{margin:.5em 0 0;font-weight:600;font-size:1.3rem}
+#out{position:absolute;z-index:4;left:28px;right:28px;top:14px;display:grid;grid-template-columns:auto minmax(0,33em);gap:0 34px;align-items:center;text-shadow:0 1px 10px #000c}
+#num{font-size:clamp(6rem,min(17vw,30svh),15rem);line-height:.78;color:var(--lamp)}
+#num small{display:block;font-size:.21em;line-height:1.1;color:#fff;margin-top:.25em}
+#out h2{font-size:clamp(1.9rem,3.2vw,3rem)}#out p{margin:.45em 0 0;font-weight:500;line-height:1.4}
+#out .b{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:.8em;text-shadow:none}
+.pick #clock,.pick #out,.run #ask,.run #out,.run #go .g,.end #ask,.end #clock,.end #go,.run nav,.end nav,.pick #skip{display:none}
+#skip{position:absolute;z-index:4;right:26px;top:14px;font-weight:600;text-decoration:underline}
+.end #skip{display:none}
+/* the morning after */
+#day section{max-width:1120px;margin:0 auto;padding:clamp(70px,9vw,120px) 24px 0}
+#day h2{font-size:clamp(2.6rem,6.2vw,5rem);max-width:15em}
+#day section>p{font-size:1.2rem;max-width:36em;margin:.9em 0 0}
+.mark{display:inline-flex;align-items:stretch;height:42px;margin-bottom:22px;font-weight:700;font-size:1.05rem;background:var(--b);color:var(--f)}
+.mark span{display:flex;align-items:center;padding:0 16px}
+.mark::after{content:"";width:34px;background:var(--b);clip-path:polygon(0 0,100% 50%,0 100%);margin-right:-34px}
+.hund{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.hund .d{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:12px}
+.hund .d i{aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg) scale(.86);background:#a9bcc0}.hund .d i.x{background:var(--red)}
+.hund b{display:block;font-size:1.12rem;line-height:1.2}.hund .big{font-size:3rem;margin-bottom:.1em}.hund span{font-size:1rem;color:#46606a}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin:30px 0 0;padding:0;list-style:none;font-weight:600}
+.key i{display:inline-block;width:14px;height:14px;margin-right:8px;background:var(--c)}
+svg text{font-family:Barlow,"Segoe UI",sans-serif;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:40px}
+.two .big{font-size:clamp(3.6rem,8vw,6.4rem)}.two p{margin:.3em 0 0;font-size:1.12rem;max-width:26em}
+.job{list-style:none;padding:0;margin:40px 0 0}
+.job li{display:grid;grid-template-columns:minmax(0,19rem) 1fr;gap:8px 40px;padding:24px 0;border-top:3px solid var(--ink)}
+.job h3{margin:0;font-size:1.55rem;line-height:1.15}.job p{margin:0;font-size:1.12rem;max-width:38em}
+footer{max-width:1120px;margin:clamp(70px,9vw,120px) auto 0;padding:0 24px 80px}
+footer .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-bottom:26px;font-weight:600}
+footer .btn{background:var(--ink);color:#fff}footer .btn:hover{background:#275260}footer p{max-width:46em}
+@media(max-width:760px){
+nav{display:none}#ask{left:16px;right:16px;top:12px}#ask .q{font-size:1.22rem}#ask .s{font-size:.95rem}
+#tags button{font-size:.92rem;padding:6px 10px 7px 27px;min-height:44px;background-position:-3px 0,0 0}
+#tags i{margin-left:.35em}#go{bottom:16px;right:16px;left:16px}#go .btn{width:100%}#clock{left:16px}#clock .big{font-size:5.4rem}#clock p{font-size:1.12rem;margin-top:.35em}
+#out{left:16px;right:16px;grid-template-columns:1fr;top:12px;gap:8px}#num{font-size:6.2rem;display:flex;align-items:flex-end;gap:12px}#num small{font-size:1.35rem;margin:0;max-width:9em}
+#out h2{font-size:1.6rem}#out p{font-size:1rem;line-height:1.35}
+.hund{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.job li{grid-template-columns:1fr}
+}
+@media(max-height:700px) and (min-width:761px){#out p{font-size:1rem;margin-top:.3em}#out .btn{padding:9px 20px}#tags button{font-size:.95rem;min-height:34px}#go{bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<div id="yard" class="pick">
+<canvas id="gl" role="img" aria-label="A pipe yard at night in the rain, with pumps, valves, a tank, pipes and an excavator lit by orange lamps and a torch"></canvas>
+<h1 class="sr">Night Round</h1>
+<nav><a href="#day">What the data says</a><a href="evidence.html">All numbers</a><a href="https://github.com/harshpaswanpro/night-round/blob/main/memo.md">Memo</a><a href="https://github.com/harshpaswanpro/night-round">Code</a></nav>
+<div id="ask"><p class="q">You have three inspection tags. Hang them where the next million-dollar leak will be.</p><p class="s" id="src"></p></div>
+<div id="tags" role="group" aria-label="Choose three to inspect"></div>
+<div id="go"><button class="btn g" disabled></button></div>
+<div id="clock" aria-hidden="true"><div class="big"></div><p></p></div>
+<button id="skip">Skip to the end</button>
+<div id="out" aria-live="polite"><div class="big" id="num"></div><div><h2></h2><p></p><div class="b"><button class="btn" id="next"></button><button class="alt" id="again">Hang them again</button></div></div></div>
+</div>
+<div id="day">
+<section><div class="mark" style="--b:#f2c521;--f:#111"><span>Common or costly?</span></div><h2>The parts that leak most are not the ones that hurt most.</h2><p id="t1"></p><ul class="hund" id="c1"></ul></section>
+<section><div class="mark" style="--b:#1f6f43;--f:#fff"><span>Does it work on new years?</span></div><h2>Ranking by big leaks won every single year.</h2><p id="t2"></p><ul class="key" id="k2"></ul><div id="c2"></div></section>
+<section><div class="mark" style="--b:#1d4f91;--f:#fff"><span>After the scan</span></div><h2>A recent scan does not mean a safe pipe.</h2><p id="t3"></p><div id="c3"></div><p id="n3"></p></section>
+<section><div class="mark" style="--b:#7a4a21;--f:#fff"><span>Age</span></div><h2>New parts fail young. Pipe rusts through old.</h2><div class="two" id="c4"></div><p id="n4"></p></section>
+<section id="call"><div class="mark" style="--b:#b3261e;--f:#fff"><span>Tomorrow's work order</span></div><h2>Three tags, and one extra habit.</h2><ol class="job" id="c5"></ol></section>
+<footer><div class="row"><a class="btn" href="#yard" id="top">Walk the yard again</a><a href="https://github.com/harshpaswanpro/night-round/blob/main/memo.md">Read the 2-page memo</a><a href="evidence.html">See every number</a><a href="https://github.com/harshpaswanpro/night-round/raw/main/outputs/risk_ranking.xlsx">Get the Excel ranking</a><a href="https://github.com/harshpaswanpro/night-round">Get the code</a></div>
+<p><b>What this can't tell you.</b> The reports count leaks. They do not say how many pumps or miles of pipe exist, so this shows where harm came from and not how likely one pump is to fail. A tag means "look here first". It does not mean the leak would have been stopped. These are US liquid pipelines, so another plant needs its own records.</p>
+<p>Data: <a href="https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files">PHMSA Pipeline Incident Flagged Files</a>, US Department of Transportation, as of 30 November 2026. Costs are in today's dollars. Names and contact details are left out. Made by Harsh Paswan with AI assistance. Not linked to PHMSA or any operator.</p></footer>
+</div>
+</main>
+<script>
+const D={"accidents":6083,"years":[2010,2026],"big":478,"total_cost":5539510706,"typical_cost":34456,"top_two_cost":1771367736,"groups":[{"group":"Digging damage","leaks":200,"big_leaks":62,"chance_big":0.31,"typical_cost":373853,"total_cost":312680466,"barrels":248954,"can_inspect":true},{"group":"Rust outside pipe","leaks":374,"big_leaks":60,"chance_big":0.1604,"typical_cost":148656,"total_cost":521927206,"barrels":96479,"can_inspect":true},{"group":"Rust inside pipe","leaks":573,"big_leaks":52,"chance_big":0.0908,"typical_cost":59667,"total_cost":244094459,"barrels":58242,"can_inspect":true},{"group":"Tanks","leaks":485,"big_leaks":46,"chance_big":0.0948,"typical_cost":74730,"total_cost":251716747,"barrels":107872,"can_inspect":true},{"group":"Cracks and old seams","leaks":155,"big_leaks":44,"chance_big":0.2839,"typical_cost":389130,"total_cost":1802054295,"barrels":195656,"can_inspect":true},{"group":"Poor welds and fitting","leaks":235,"big_leaks":34,"chance_big":0.1447,"typical_cost":150000,"total_cost":867208328,"barrels":128000,"can_inspect":true},{"group":"Valves","leaks":1018,"big_leaks":27,"chance_big":0.0265,"typical_cost":18768,"total_cost":168857513,"barrels":92449,"can_inspect":true},{"group":"Flanges","leaks":317,"big_leaks":17,"chance_big":0.0536,"typical_cost":26013,"total_cost":164437443,"barrels":32531,"can_inspect":true},{"group":"Pumps","leaks":628,"big_leaks":12,"chance_big":0.0191,"typical_cost":15802,"total_cost":63588657,"barrels":17996,"can_inspect":true},{"group":"Small tubing and instruments","leaks":348,"big_leaks":11,"chance_big":0.0316,"typical_cost":9595,"total_cost":105296334,"barrels":12445,"can_inspect":true},{"group":"Sumps","leaks":218,"big_leaks":4,"chance_big":0.0183,"typical_cost":14238,"total_cost":22635512,"barrels":5924,"can_inspect":true},{"group":"Pig traps","leaks":179,"big_leaks":2,"chance_big":0.0112,"typical_cost":6423,"total_cost":12628955,"barrels":11794,"can_inspect":true},{"group":"Other pipe leaks","leaks":188,"big_leaks":57,"chance_big":0.3032,"typical_cost":221822,"total_cost":501577534,"barrels":234836,"can_inspect":false},{"group":"Other parts","leaks":1103,"big_leaks":39,"chance_big":0.0354,"typical_cost":17023,"total_cost":237613816,"barrels":117197,"can_inspect":false},{"group":"Other weld leaks","leaks":62,"big_leaks":11,"chance_big":0.1774,"typical_cost":131732,"total_cost":263193441,"barrels":31023,"can_inspect":false}],"once":{"big":317,"leaks":4167,"rules":{"common":{"pick":["Valves","Pumps","Rust inside pipe"],"covered":62},"big":{"pick":["Digging damage","Rust inside pipe","Rust outside pipe"],"covered":117},"cost":{"pick":["Cracks and old seams","Rust outside pipe","Digging damage"],"covered":109}},"by_year":{"Pumps":{"2015":[40,1],"2016":[49,3],"2017":[38,0],"2018":[34,2],"2019":[39,1],"2020":[37,1],"2021":[35,0],"2022":[24,0],"2023":[33,1],"2024":[30,0],"2025":[25,1],"2026":[29,0]},"Valves":{"2015":[89,2],"2016":[75,2],"2017":[74,2],"2018":[76,3],"2019":[62,0],"2020":[57,0],"2021":[52,0],"2022":[49,2],"2023":[39,1],"2024":[33,2],"2025":[42,2],"2026":[37,2]},"Tanks":{"2015":[39,3],"2016":[40,2],"2017":[37,4],"2018":[44,4],"2019":[48,3],"2020":[36,3],"2021":[37,3],"2022":[17,0],"2023":[24,4],"2024":[23,4],"2025":[21,4],"2026":[22,1]},"Flanges":{"2015":[27,0],"2016":[30,1],"2017":[16,2],"2018":[30,1],"2019":[24,1],"2020":[14,0],"2021":[17,0],"2022":[23,0],"2023":[17,3],"2024":[15,0],"2025":[8,0],"2026":[8,0]},"Small tubing and instruments":{"2015":[30,1],"2016":[17,2],"2017":[29,0],"2018":[22,0],"2019":[23,0],"2020":[16,1],"2021":[20,2],"2022":[19,0],"2023":[19,2],"2024":[26,0],"2025":[18,0],"2026":[12,0]},"Sumps":{"2015":[19,0],"2016":[12,0],"2017":[24,0],"2018":[14,2],"2019":[9,0],"2020":[12,0],"2021":[12,0],"2022":[7,0],"2023":[8,1],"2024":[12,0],"2025":[6,0],"2026":[5,0]},"Pig traps":{"2015":[5,0],"2016":[15,0],"2017":[11,0],"2018":[12,0],"2019":[9,0],"2020":[8,1],"2021":[6,0],"2022":[9,0],"2023":[11,0],"2024":[12,0],"2025":[9,0],"2026":[10,0]},"Rust inside pipe":{"2015":[38,1],"2016":[36,1],"2017":[34,3],"2018":[22,5],"2019":[32,5],"2020":[21,3],"2021":[42,4],"2022":[35,2],"2023":[39,4],"2024":[41,1],"2025":[32,3],"2026":[28,2]},"Rust outside pipe":{"2015":[42,3],"2016":[28,2],"2017":[24,5],"2018":[15,3],"2019":[20,5],"2020":[13,2],"2021":[25,4],"2022":[15,5],"2023":[26,3],"2024":[15,2],"2025":[15,6],"2026":[14,2]},"Cracks and old seams":{"2015":[7,2],"2016":[15,4],"2017":[10,1],"2018":[10,2],"2019":[4,2],"2020":[10,6],"2021":[6,0],"2022":[7,1],"2023":[8,2],"2024":[4,2],"2025":[11,3],"2026":[4,1]},"Poor welds and fitting":{"2015":[22,3],"2016":[18,7],"2017":[21,2],"2018":[13,2],"2019":[9,0],"2020":[12,3],"2021":[12,2],"2022":[14,6],"2023":[6,1],"2024":[10,1],"2025":[9,2],"2026":[5,0]},"Digging damage":{"2015":[17,1],"2016":[8,3],"2017":[18,6],"2018":[20,8],"2019":[10,6],"2020":[12,5],"2021":[7,1],"2022":[4,1],"2023":[10,3],"2024":[5,1],"2025":[8,1],"2026":[7,5]},"Other pipe leaks":{"2015":[9,3],"2016":[13,6],"2017":[13,2],"2018":[11,2],"2019":[10,4],"2020":[4,1],"2021":[5,2],"2022":[11,3],"2023":[8,2],"2024":[14,4],"2025":[6,1],"2026":[18,3]},"Other weld leaks":{"2015":[1,1],"2016":[4,0],"2017":[4,0],"2018":[4,1],"2019":[2,0],"2020":[7,2],"2021":[4,2],"2022":[3,1],"2023":[1,0],"2024":[2,0],"2025":[2,0],"2026":[3,0]},"Other parts":{"2015":[75,1],"2016":[60,2],"2017":[62,3],"2018":[78,0],"2019":[83,1],"2020":[73,1],"2021":[67,1],"2022":[58,2],"2023":[50,2],"2024":[45,3],"2025":[57,3],"2026":[52,3]}}},"scans":{"answered":858,"scanned":296,"dated":246,"within_3":188,"same_year":83,"gaps":{"0":83,"1":46,"2":34,"3":25,"4":29,"5":10,"6":5,"7":3,"8":1,"9":2,"10":4,"12":2,"13":1,"14":1}},"ages":{"equipment":{"leaks":2770,"known":1791,"middle":6,"first_2_years":610,"bands":[610,518,238,260,165]},"rusted_pipe":{"leaks":947,"known":706,"middle":41.0,"first_2_years":21,"bands":[21,150,88,163,284]}},"walk":{"common":{"covered":62,"big":317,"years":[4,6,5,10,6,4,4,4,6,3,6,4]},"big":{"covered":115,"big":317,"years":[5,9,12,13,16,10,9,8,10,4,10,9]},"cost":{"covered":103,"big":317,"years":[6,9,12,13,13,13,5,7,6,5,11,3]}},"scene":["Pumps","Valves","Tanks","Flanges","Rust inside pipe","Rust outside pipe","Digging damage","Cracks and old seams"]};
+const $=s=>document.querySelector(s),nf=x=>Math.round(x).toLocaleString('en-US'),ps=x=>Math.round(x*100)+'%',G=Object.fromEntries(D.groups.map(g=>[g.group,g])),N=D.scene,O=D.once,YS=Object.keys(O.by_year[N[0]]).map(Number),PICK=O.rules.big.pick;
+const NAME={'Rust inside pipe':'Rust inside pipe','Rust outside pipe':'Rust outside pipe','Cracks and old seams':'Cracks and seams'},nm=g=>NAME[g]||g,SHORT={'Rust inside pipe':'Rust inside','Rust outside pipe':'Rust outside','Digging damage':'Digging','Cracks and old seams':'Cracks'};
+/* ---------- the morning after ---------- */
+$('#src').textContent=`Then watch ${nf(D.accidents)} real pipeline leaks tell you if you were right.`;
+{const a=['Pumps','Valves','Rust outside pipe','Cracks and old seams','Digging damage'];$('#t1').textContent=`Pumps and valves made ${nf(G.Pumps.leaks+G.Valves.leaks)} leak reports, but few were big. Here are 100 leaks of each kind. Red drops cost $1 million or more.`;
+$('#c1').innerHTML=a.map(g=>{const n=Math.round(G[g].chance_big*100);return `<li><div class="d" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i${i<n?' class="x"':''}></i>`).join('')}</div><div class="big">${n} in 100</div><b>${nm(g)}</b><span>${nf(G[g].leaks)} leaks reported</span></li>`}).join('')}
+{const b=D.walk.big,c=D.walk.common;$('#t2').textContent=`Each year I picked three groups using only the reports before it. Then I counted that year's big leaks inside them. Ranking by past big leaks covered ${b.covered} of ${b.big}. Ranking by most leaks covered ${c.covered}.`;
+$('#k2').innerHTML='<li><i style="--c:#c8371b"></i>Picked by past big leaks</li><li><i style="--c:#5b7f8a"></i>Picked by most leaks</li>';
+const tall=innerWidth<760,w=tall?380:1072,h=tall?300:360,m=Math.max(...b.years),bw=w/YS.length,k=(h-64)/m,q=tall?10:30;
+$('#c2').innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="margin-top:20px" role="img" aria-label="Big leaks covered each year. Ranking by past big leaks beats ranking by most leaks in all ${YS.length} years.">${YS.map((y,i)=>{const x=i*bw+bw/2,A=b.years[i]*k,C=c.years[i]*k,B=h-30;return `<g><title>${y}: ${b.years[i]} and ${c.years[i]}</title><rect x="${x-q-1}" y="${B-A}" width="${q}" height="${A}" rx="3" fill="#c8371b"/><rect x="${x+1}" y="${B-C}" width="${q}" height="${C}" rx="3" fill="#5b7f8a"/><text x="${x-q/2-1}" y="${B-A-7}" text-anchor="middle" font-size="${tall?12:17}" fill="#17323a">${b.years[i]}</text><text x="${x+q/2+1}" y="${B-C-7}" text-anchor="middle" font-size="${tall?12:17}" fill="#17323a">${c.years[i]}</text>${!tall||i%2==0?`<text x="${x}" y="${h-6}" text-anchor="middle" font-size="${tall?13:16}" fill="#46606a">${y}</text>`:''}</g>`}).join('')}</svg>`}
+{const s=D.scans,g=Object.entries(s.gaps).map(([a,b])=>[+a,b]),tall=innerWidth<760,w=tall?380:1072,h=tall?270:330,M=14,bw=w/(M+1),k=(h-60)/Math.max(...g.map(x=>x[1]));
+$('#t3').textContent=`${s.within_3} of ${s.dated} rusted spots that had been scanned leaked within three years of the last scan. This is how many years passed.`;
+$('#c3').innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="margin-top:26px" role="img" aria-label="Leaks by years since the last scan. Most are within three years.">${Array.from({length:M+1},(_,i)=>{const n=(s.gaps[i]||0),x=i*bw;return `<g><title>${n} leaks</title>${n?`<rect x="${x+1}" y="${h-28-n*k}" width="${bw-3}" height="${n*k}" rx="3" fill="${i<4?'#1d4f91':'#8fa9b6'}"/><text x="${x+bw/2}" y="${h-35-n*k}" text-anchor="middle" font-size="${tall?12:17}" fill="#17323a">${n}</text>`:''}<text x="${x+bw/2}" y="${h-6}" text-anchor="middle" font-size="${tall?12:16}" fill="#46606a">${i}</text></g>`}).join('')}</svg>`;
+$('#n3').textContent='A scan in the same year may have come after the leak. Rust that a scan found and a crew fixed never shows up here, so this does not mean scans fail. It means the follow-up matters: read the result, dig, and repair.'}
+{const a=D.ages.equipment,b=D.ages.rusted_pipe;$('#c4').innerHTML=`<div><div class="big">${ps(a.first_2_years/a.known)}</div><p>of failed equipment (${nf(a.first_2_years)} of ${nf(a.known)}) broke within two years of being installed.</p></div><div><div class="big">${Math.round(b.middle)} years</div><p>was the middle age of rusted pipe when it leaked. That is ${nf(b.known)} leaks.</p></div>`;$('#n4').textContent=`Equipment here means parts such as seals, valves and gaskets that failed on their own. Only leaks with a known installation year are counted.`}
+$('#c5').innerHTML=[['Digging damage',`${G['Digging damage'].big_leaks} big leaks from only ${G['Digging damage'].leaks} reports. You cannot inspect this away. Check the pipe markers, patrol the route and be there when someone digs.`],['Rust outside pipe',`${G['Rust outside pipe'].big_leaks} big leaks. Compare each new scan with the last one, then dig up the spots that are growing.`],['Rust inside pipe',`${G['Rust inside pipe'].big_leaks} big leaks. Start with low points and pipe with little flow, where water can settle.`],['Every new part',`Come back to new seals, valves and gaskets soon after start-up. A yearly visit is too late for many of them.`]].map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+/* ---------- the round ---------- */
+const st=$('#yard'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,YR=1.05;
+let mode='pick',picks=[],hov=-1,now=performance.now()/1e3,t0=0,yi=-1,pub=0,data=false;
+$('#tags').innerHTML=N.map((g,i)=>`<button data-i="${i}" aria-pressed="false">${innerWidth<760&&SHORT[g]||nm(g)}<i></i></button>`).join('');
+const TB=[...document.querySelectorAll('#tags button')],GO=$('#go button');
+const big=(i,k)=>YS.slice(0,k).reduce((a,y)=>a+O.by_year[N[i]][y][1],0),SH=new Float32Array(9),FI=new Float32Array(9);
+function show(){TB.forEach((b,i)=>b.setAttribute('aria-pressed',picks.includes(i)));const k=3-picks.length;GO.disabled=k>0;GO.textContent=k==3?'Pick three tags to start':k>0?`${k} tag${k>1?'s':''} left`:'Start the night'}
+function tap(i){if(mode!='pick')return;const k=picks.indexOf(i);if(k>=0)picks.splice(k,1);else{if(picks.length==3)picks.shift();picks.push(i)}show()}
+function set(m){mode=m;st.className=m+(gl?'':' no')}
+function start(){if(picks.length<3)return;set('run');now=performance.now()/1e3;t0=now;yi=-1;$('#skip').focus({preventScroll:true});if(still||!gl)finish();else year(0)}
+function year(i){yi=i;const y=YS[i];N.forEach((g,k)=>{const[a,b]=O.by_year[g][y];SH[k]=Math.min(1,.25+a/60);FI[k]=b?.45+.30*b:0;TB[k].lastChild.textContent=big(k,i+1)||''});
+ const c=picks.reduce((a,p)=>a+big(p,i+1),0);$('#clock .big').textContent=y;$('#clock p').textContent=`${c} big leak${c==1?'':'s'} at your tags so far`}
+function finish(){set('end');SH.fill(.12);FI.fill(0);picks.forEach(p=>SH[p]=.3);N.forEach((g,k)=>TB[k].lastChild.textContent=big(k,99));
+ const c=picks.reduce((a,p)=>a+big(p,99),0),best=O.rules.big.covered,most=N.reduce((a,_,i)=>a+big(i,99),0);
+ $('#num').innerHTML=`${c}<small>of ${O.big} big leaks</small>`;
+ $('#out h2').textContent=data?`The data's pick covered ${c}.`:c>=best?'You beat the data.':c>=best*.8?'Very close to the data.':c>=best*.55?'Not bad, but the big ones were elsewhere.':'You guarded the leaky parts, not the costly ones.';
+ $('#out p').textContent=data?`${nm(N[picks[0]])}, ${nm(N[picks[1]]).toLowerCase()} and ${nm(N[picks[2]]).toLowerCase()}. It saw only reports from 2010 to 2014, before this night began. ${O.big-most} other big leaks were in equipment that is not in this yard.`:`Each tag shows its big leaks from 2015 to 2026. ${c>=best?`The data's pick covered ${best}, using only older reports.`:`Three tags chosen from older reports covered ${best}.`}`;
+ $('#next').textContent=data?'See why':"Watch the data's pick";$('#next').focus({preventScroll:true})}
+$('#tags').onclick=e=>{const b=e.target.closest('[data-i]');if(b)tap(+b.dataset.i)};
+TB.forEach((b,i)=>{b.onpointerenter=b.onfocus=()=>{hov=i;aim=null};b.onpointerleave=b.onblur=()=>hov=-1});
+function reset(){data=false;picks=[];set('pick');SH.fill(0);FI.fill(0);TB.forEach(b=>b.lastChild.textContent='');show()}
+GO.onclick=start;$('#skip').onclick=finish;$('#again').onclick=()=>{reset();TB[0].focus({preventScroll:true})};$('#top').onclick=reset;
+$('#next').onclick=()=>{if(data){$('#day').scrollIntoView();return}data=true;picks=PICK.map(g=>N.indexOf(g));show();start()};
+let aim=null;
+/* ---------- maths ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],add=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},
+mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[i*4+j]+=b[i*4+k]*a[k*4+j];return o},
+look=(e,c)=>{const z=nrm(add(e,c,-1)),x=nrm(crs([0,1,0],z)),y=crs(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1])},
+per=(th,tv,n,f)=>new Float32Array([1/th,0,0,0,0,1/tv,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]),
+hs=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},
+vn=(x,y,p)=>{const i=Math.floor(x),j=Math.floor(y),f=ss(0,1,x-i),g=ss(0,1,y-j),q=p?(a=>((a%p)+p)%p):a=>a;return mix(mix(hs(q(i),q(j)),hs(q(i+1),q(j)),f),mix(hs(q(i),q(j+1)),hs(q(i+1),q(j+1)),f),g)};
+/* ---------- shaders ---------- */
+const KEY=nrm([-.62,.70,.42]);
+const GL=`#version 300 es
+precision highp float;precision highp sampler2D;precision highp sampler2DShadow;
+uniform mat4 uVP,uSM,uTM;uniform vec3 uE,uTP,uTD;uniform float uT,uQ;uniform sampler2D uN;uniform sampler2DShadow uS,uS2;uniform vec3 uLP[6],uLC[6];
+const vec3 K=vec3(${KEY.map(x=>x.toFixed(4))}),KC=vec3(.30,.46,.86)*.42;
+vec3 sky(vec3 d){float y=d.y;vec3 c=mix(vec3(.050,.092,.185),vec3(.005,.014,.045),pow(smoothstep(-.02,.62,y),.7));vec2 q=d.xz/(max(y,0.)+.22)*.10;float n=textureLod(uN,q+uT*.0008,1.).r*.65+textureLod(uN,q*3.1,1.).r*.35;c=mix(c,vec3(.016,.023,.040),smoothstep(.42,.70,n)*smoothstep(0.,.16,y)*.85);c+=vec3(.20,.080,.022)*exp(-max(y,0.)*9.)*(.55+.45*smoothstep(-.6,.5,d.x));return mix(c,vec3(.018,.022,.030),smoothstep(.0,-.18,y));}
+vec3 tone(vec3 x){x*=1.30;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(1./2.2));float l=dot(x,vec3(.3,.59,.11));return clamp(mix(vec3(l),x,1.10),0.,1.);}
+vec4 fin(vec3 c){return uQ>.5?vec4(sqrt(c/(1.+c)),1.):vec4(tone(c),1.);}
+vec3 br(vec3 n,vec3 v,vec3 l,vec3 a,float r,float m){float nl=max(dot(n,l),0.);if(nl<=0.)return vec3(0.);vec3 h=normalize(l+v);float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),nv=max(dot(n,v),.06),q=r*r,k=q*q,d=nh*nh*(k-1.)+1.;float s=min(k/(d*d),70.)*.25/(mix(nl,1.,q*.5)*mix(nv,1.,q*.5));vec3 F=mix(vec3(.04),a,m);F+=(1.-F)*pow(1.-vh,5.);return (a*(1.-m)+F*s)*nl;}
+float shk(vec3 p){if(uQ>.5)return 1.;vec4 q=uSM*vec4(p,1.);vec3 u=q.xyz*.5+.5;if(any(greaterThan(abs(q.xyz),vec3(.99))))return 1.;float s=0.;for(int i=0;i<4;i++)s+=texture(uS,vec3(u.xy+(vec2(i&1,i>>1)-.5)/2048.*2.6,u.z-.0016));return s*.25;}
+float cone(vec3 p){vec3 d=p-uTP;float l=length(d),c=dot(d/l,uTD);float r=sqrt(max(0.,1.-c*c));return smoothstep(.155,.105,r)*(.72+.28*smoothstep(.05,.0,r)+.22*smoothstep(.02,.0,abs(r-.098)));}
+float sht(vec3 p){vec4 q=uTM*vec4(p,1.);vec3 u=q.xyz/q.w*.5+.5;float s=0.;for(int i=0;i<4;i++)s+=texture(uS2,vec3(u.xy+(vec2(i&1,i>>1)-.5)/1024.*2.2,u.z-.00035));return s*.25;}
+vec3 shade(vec3 w,vec3 n,vec3 v,vec3 a,float r,float m,float o){
+ vec3 c=a*(1.-m*.7)*mix(vec3(.014,.014,.018),vec3(.036,.058,.108),n.y*.5+.5)*o;c+=br(n,v,K,a,r,m)*KC*shk(w);
+ for(int i=0;i<6;i++){vec3 d=uLP[i]-w;float q=dot(d,d);if(uLC[i].x>.001&&q<260.)c+=br(n,v,d/sqrt(q),a,r,m)*uLC[i]/(q+.6)*smoothstep(260.,120.,q);}
+ float k=cone(w);if(k>.001){vec3 d=uTP-w;float q=dot(d,d);c+=br(n,v,d/sqrt(q),a,r,m)*vec3(1.,.95,.84)*1150./(q+30.)*k*(uQ>.5?1.:sht(w));}
+ return c;}
+vec3 haze(vec3 c,vec3 w){float l=distance(w,uE);return mix(c,vec3(.022,.036,.066)+vec3(.022,.009,.002),1.-exp(-max(l-14.,0.)*.0105));}
+`;
+const V1=GL+`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in vec2 m;out vec3 w,N,C;flat out vec2 m2;void main(){w=p;N=n;C=c;m2=m;vec3 q=p;if(uQ>.5)q.y=-q.y;gl_Position=uVP*vec4(q,1.);}`;
+const F1=GL+`in vec3 w,N,C;flat in vec2 m2;uniform float uP,uH;out vec4 o;void main(){if(uP>.5){o=vec4(1);return;}
+ if(uQ>.5&&w.y<.0)discard;vec3 v=normalize(uE-w),n=normalize(N);if(dot(n,v)<0.)n=-n;int m=int(m2.x+.5);if(m==5){o=fin(C);return;}
+ vec2 q=abs(n.y)>.75?w.xz:vec2(w.x+w.z*.8,w.y*.9);vec4 a=texture(uN,q*.21),b=texture(uN,q*.93),e=texture(uN,q*vec2(.55,.07));vec3 c=C;float r=.34,k=0.,O=1.;float g=.05;
+ float up=smoothstep(.3,.95,n.y);
+ if(m==0){float d=smoothstep(.50,.80,e.r)*.45+smoothstep(.55,.85,a.r)*.25;c=mix(c,c*vec3(.42,.36,.30),d);float ch=smoothstep(.80,.83,b.r*.55+a.r*.5);c=mix(c,vec3(.16,.052,.018),ch);r=mix(.26+.22*a.r,.85,ch);}
+ else if(m==1){r=.24+.30*b.r;k=.92;c*=.75+.45*a.r;g=.10;}
+ else if(m==2){float s=smoothstep(.42,.56,a.r*.62+b.r*.40+(texture(uN,w.xy*.05).r-.5)*.5);vec3 ru=mix(vec3(.105,.030,.010),vec3(.46,.165,.040),smoothstep(.25,.8,b.r*.7+a.g*.4));c=mix(c,ru,s);r=mix(.34,.90,s);g=mix(.06,.75,s);O=mix(1.,.65+.5*b.r,s);}
+ else if(m==3){c*=.62+.62*a.r+.15*(b.r-.5);r=mix(.80,.32,up);g=.18;}
+ else if(m==4){c*=.45+1.1*b.r;r=mix(.95,.55,smoothstep(.55,.35,a.r));g=1.0;}
+ else if(m==6){r=.55;c*=.7+.6*b.r;g=.12;}
+ else if(m==7){vec4 h=texture(uN,vec2(w.x,atan(n.y,n.z)*.9)*.75);c=mix(vec3(.060,.018,.008),vec3(.52,.19,.045),smoothstep(.22,.80,h.r));c=mix(c,vec3(.60,.34,.12),smoothstep(.70,.86,h.r));r=.82;g=1.1;O=.55+.7*h.r;b=h;}
+ else if(m==8){r=.06;k=.0;c*=.4;}
+ n=normalize(n+(vec3(b.g,b.b,b.g)-.5)*g+vec3(a.b-.5,0.,a.g-.5)*g*.4);r=mix(r,r*.45,up*.75);
+ vec3 x=shade(w,n,v,c,r,k,O);vec3 R=reflect(-v,n);vec3 F=mix(vec3(.04),c,k);F+=(max(vec3(1.-r),F)-F)*pow(1.-max(dot(n,v),0.),5.);vec3 ev=sky(vec3(R.x,abs(R.y)*.9+.02,R.z));ev+=vec3(1.4,.62,.18)*pow(max(dot(R,normalize(uLP[0]-w)),0.),mix(60.,6.,r))*.5;x+=ev*F*(1.-r*.6)*O*1.3;
+ if(abs(m2.y-uH)<.5)x+=c*vec3(.22,.17,.10);
+ o=fin(haze(x,w));}`;
+/* wet concrete floor */
+const V2=GL+'layout(location=0)in vec3 p;out vec3 w;void main(){w=p;gl_Position=uVP*vec4(p,1.);}';
+const F2=GL+`in vec3 w;uniform sampler2D uR,uPt;uniform vec4 uPr;uniform vec2 uZ;out vec4 o;
+ vec2 drop(vec2 p,float t){vec2 g=vec2(0.);for(int i=0;i<2;i++){vec2 q=p*(1.6+float(i)*.9)+float(i)*3.7,c=floor(q),f=fract(q)-.5;float h=fract(sin(dot(c,vec2(12.98,78.23))+float(i))*43758.5);float u=fract(t*(.8+h*.6)+h*9.);vec2 d=f-(vec2(fract(h*37.),fract(h*91.))-.5)*.4;float l=length(d)+1e-4;float a=sin((l-u*.42)*62.)*smoothstep(.07,.0,abs(l-u*.42))*(1.-u);g+=d/l*a;}return g;}
+ void main(){vec3 v=normalize(uE-w);float l=distance(w,uE);vec4 a=texture(uN,w.xz*.055),b=texture(uN,w.xz*.31),d=texture(uN,w.xz*1.7);
+ float pud=smoothstep(.50,.60,a.r*.8+b.r*.22);vec2 j=abs(fract(w.xz/vec2(5.,5.)+vec2(.5,.3))-.5)*5.;float jt=smoothstep(.055,.02,min(j.x,j.y));
+ vec3 c=vec3(.150,.150,.145)*(.55+.75*b.r+.25*(d.r-.5));c*=1.-.65*jt;vec4 t=texture(uPt,(w.xz-uPr.xy)/uPr.zw);if(any(greaterThan(abs((w.xz-uPr.xy)/uPr.zw-.5),vec2(.5))))t=vec4(0.);float wr=smoothstep(.14,.40,b.r*.6+d.r*.5);c=mix(c,t.rgb*.62,t.a*wr*.92);c*=mix(.72,.34,pud);
+ vec2 rp=drop(w.xz,uT)*smoothstep(34.,6.,l);vec3 n=normalize(vec3((b.g-.5)*.10*(1.-pud)+(d.g-.5)*.16*(1.-pud)+rp.x*mix(.06,.16,pud),1.,(b.b-.5)*.10*(1.-pud)+(d.b-.5)*.16*(1.-pud)+rp.y*mix(.06,.16,pud)));
+ float r=mix(.42,.10,pud);vec3 x=shade(w,n,v,c,r,0.,1.-.4*jt);
+ vec2 s=gl_FragCoord.xy/uZ+n.xz*vec2(.55,.9)*mix(.5,.35,pud);vec3 R=vec3(0.);float L=mix(3.2,.6,pud);for(int i=0;i<3;i++){vec3 q=textureLod(uR,s+vec2(0.,(float(i)-1.)*mix(.030,.004,pud)),L).rgb;q*=q;R+=q/(1.0001-min(q,vec3(.985)));}R/=3.;
+ float F=.035+.965*pow(1.-max(dot(n,v),0.),5.);x+=R*mix(F*1.1+.10,F*1.5+.24,pud);o=fin(haze(x,w));}`;
+const V3=GL+'const vec2 P[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3));uniform mat4 uI;out vec3 d;void main(){vec2 p=P[gl_VertexID];gl_Position=vec4(p,.99999,1);vec4 a=uI*vec4(p,1,1);d=a.xyz/a.w-uE;if(uQ>.5)d.y=-d.y;}';
+const F3=GL+'in vec3 d;out vec4 o;void main(){o=fin(sky(normalize(d)));}';
+/* rain, lit by the torch */
+const V4=GL+`out float a;out vec2 c;out vec3 k;float h(float n){return fract(sin(n*91.345)*47453.5453);}void main(){float i=float(gl_InstanceID)+1.;c=vec2(gl_VertexID&1,gl_VertexID>>1);vec3 B=vec3(34.,15.,32.);vec3 p=vec3(h(i),fract(h(i+.3)-uT*(.75+.25*h(i+.7))),h(i+.5))*B-vec3(17.,.5,13.);float z=distance(p,uE);p+=vec3(.10,1.,.02)*(c.y-.5)*.75;vec4 q=uVP*vec4(p,1.);vec4 q2=uVP*vec4(p+vec3(.10,1.,.02)*.1,1.);vec2 e=normalize(q2.xy/q2.w-q.xy/q.w);q.xy+=vec2(-e.y,e.x)*(c.x-.5)*.0035*q.w*(1.+4./z);float t=cone(p);float g=0.;for(int j=0;j<2;j++){vec3 d=uLP[j]-p;g+=6./(dot(d,d)+3.);}k=vec3(.45,.60,.85)*.10+vec3(1.,.95,.82)*t*.75+vec3(1.,.56,.2)*g*.35;a=smoothstep(1.5,4.,z);gl_Position=q;}`;
+const F4=GL+'in float a;in vec2 c;in vec3 k;out vec4 o;void main(){float f=a*(1.-abs(c.x*2.-1.))*sin(c.y*3.14);o=vec4(k*f,0.);}';
+/* steam and fire */
+const V5=GL+`uniform vec3 uK[9];uniform float uA[9],uF[9];out vec2 c;out vec3 k;out float a;float h(float n){return fract(sin(n*91.345)*47453.5453);}void main(){int id=gl_InstanceID,s=id%9,j=id/9;float i=float(id)+1.;c=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;bool f=j>=18;float per=f?.45+h(i)*.5:1.5+h(i)*1.6,ph=uT/per+h(i*3.1),t=fract(ph),e=floor(ph)*7.13+i;vec3 p=uK[s];float z;float A=uA[s],B=uF[s];
+ if(f){float r=B*.42;p+=vec3((h(e)-.5)*r*1.1*(1.-t*.55),t*(1.2+1.9*h(e+1.))*min(B,2.4),(h(e+2.)-.5)*r);z=(.60-.42*t)*(.45+.55*B)*smoothstep(0.,.12,t);k=mix(vec3(1.9,.52,.055),vec3(.62,.06,.005),smoothstep(.05,.75,t));a=B>.02?-(1.-t)*.42:0.;}
+ else{p+=vec3((h(e)-.5)*.3+t*(.5+h(e+2.)*.7),t*(1.1+1.6*h(e+1.))+.05,(h(e+3.)-.3)*t*.9)*(.5+.7*A);z=(.12+.95*t)*(.35+.65*A);float lt=cone(p);k=vec3(.20,.26,.36)+vec3(1.,.95,.85)*lt*1.1+vec3(1.4,.62,.15)*B*.6;for(int q=0;q<6;q++){vec3 d=uLP[q]-p;k+=uLC[q]*.05/(dot(d,d)*.12+1.);}a=A*(1.-t)*smoothstep(0.,.15,t)*.26;}
+ if(a==0.){gl_Position=vec4(2.,2.,2.,1.);return;}vec4 q=uVP*vec4(p,1.);q.xy+=c*z*vec2(uVP[0][0],length(vec3(uVP[0][1],uVP[1][1],uVP[2][1])));gl_Position=q;}`;
+const F5=GL+'in vec2 c;in vec3 k;in float a;out vec4 o;void main(){float r=dot(c,c);if(r>1.)discard;bool f=a<0.;float m=(1.-r);m*=m;float n=texture(uN,c*.17+a+k.xy*.1).r;m*=smoothstep(.20,.75,n+m*.45)*abs(a);o=vec4(tone(k)*m*(f?1.25:1.),f?m*.35:m);}';
+/* glow around lamps */
+const V6=GL+`uniform vec4 uG[24];uniform vec3 uGC[24];out vec2 c;out vec3 k;void main(){vec4 g=uG[gl_InstanceID];k=uGC[gl_InstanceID];c=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec4 q=uVP*vec4(g.xyz,1.);q.xy+=c*g.w*vec2(uVP[0][0],length(vec3(uVP[0][1],uVP[1][1],uVP[2][1])));q.z-=.012*q.w/ max(q.w,1.);gl_Position=q;}`;
+const F6=GL+'in vec2 c;in vec3 k;out vec4 o;void main(){float r=length(c);if(r>1.)discard;float f=pow(1.-r,3.)*.55+exp(-r*r*140.)*1.2;o=vec4(k*f,0.);}';
+/* ---------- models ---------- */
+let BV,BI,XF,COL,MAT,SID;
+const put=(p,n)=>{const[a,b]=[XF.c,XF.s],k=XF.k;BV.push(XF.o[0]+(p[0]*a+p[2]*b)*k,XF.o[1]+p[1]*k,XF.o[2]+(-p[0]*b+p[2]*a)*k,n[0]*a+n[2]*b,n[1],-n[0]*b+n[2]*a,...COL,MAT,SID);return BV.length/11-1},
+at=(x,y,z,r=0,k=1)=>XF={o:[x,y,z],c:Math.cos(r),s:Math.sin(r),k},
+ink=(c,m)=>{COL=c;MAT=m},
+grd=(k,a,b)=>{for(let i=0;i<a;i++)for(let j=0;j<b;j++){const e=k+i*(b+1)+j;BI.push(e,e+1,e+b+1,e+1,e+b+2,e+b+1)}},
+bas=d=>{const s=nrm(crs(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0]));return[s,crs(d,s)]},
+/* profile of [distance along axis, radius], turned round an axis */
+lat=(c,d,pf,n=24,a0=0,a1=6.28319)=>{d=nrm(d);const[s,t]=bas(d),sn=pf.slice(1).map((p,i)=>{const u=p[0]-pf[i][0],r=p[1]-pf[i][1],L=Math.hypot(u,r)||1;return[u/L,-r/L]}),sm=(q,o)=>{const a=sn[q],b=sn[o];if(!b||a[0]*b[0]+a[1]*b[1]<.62)return a;const L=Math.hypot(a[0]+b[0],a[1]+b[1]);return[(a[0]+b[0])/L,(a[1]+b[1])/L]};for(let q=0;q<pf.length-1;q++){const[u,r]=pf[q],[u2,r2]=pf[q+1],k=BV.length/11,n1=sm(q,q-1),n2=sm(q,q+1);for(let i=0;i<=n;i++){const g=a0+(a1-a0)*i/n,C=Math.cos(g),S=Math.sin(g),R=s.map((x,j)=>x*C+t[j]*S),N=q=>R.map((x,j)=>x*q[0]+d[j]*q[1]);put(c.map((x,j)=>x+d[j]*u+R[j]*r),N(n1));put(c.map((x,j)=>x+d[j]*u2+R[j]*r2),N(n2))}for(let i=0;i<n;i++){const e=k+i*2;BI.push(e,e+1,e+2,e+1,e+3,e+2)}}},
+cyl=(a,b,r,r2=r,n=20)=>{const l=Math.hypot(...add(b,a,-1));lat(a,add(b,a,-1),[[0,0],[0,r],[l,r2],[l,0]],n)},
+rnd=(a,b,r,e=.05,n=24)=>{const l=Math.hypot(...add(b,a,-1));lat(a,add(b,a,-1),[[0,0],[0,r-e],[e*.3,r-e*.3],[e,r],[l-e,r],[l-e*.3,r-e*.3],[l,r-e],[l,0]],n)},
+tor=(c,u,v,R,r,a0=0,a1=6.28319,n=24,m=12)=>{const w=crs(u,v),k=BV.length/11;for(let i=0;i<=n;i++){const g=a0+(a1-a0)*i/n,d=u.map((x,j)=>x*Math.cos(g)+v[j]*Math.sin(g));for(let q=0;q<=m;q++){const f=q/m*6.28319,N=d.map((x,j)=>x*Math.cos(f)+w[j]*Math.sin(f));put(c.map((x,j)=>x+d[j]*R+N[j]*r),N)}}grd(k,n,m)},
+/* a box from its centre, half sizes and three axes, with a small bevel look from normals */
+obx=(c,h,ax)=>{for(let a=0;a<3;a++)for(const s of[-1,1]){const b=(a+1)%3,d=(a+2)%3,n=ax[a].map(x=>x*s),k=BV.length/11;for(const[p,q]of[[-1,-1],[1,-1],[1,1],[-1,1]])put(c.map((x,j)=>x+n[j]*h[a]+ax[b][j]*h[b]*p+ax[d][j]*h[d]*q),n);BI.push(k,k+1,k+2,k,k+2,k+3)}},
+box=(x,y,z,a,b,c)=>obx([x,y,z],[a/2,b/2,c/2],[[1,0,0],[0,1,0],[0,0,1]]),
+bar=(a,b,w,h)=>{const d=add(b,a,-1),l=Math.hypot(...d),x=nrm(d),[s,t]=bas(x);obx(a.map((q,i)=>q+d[i]/2),[l/2,w/2,h/2],[x,s,t])},
+bol=(c,d,R,n,r=.05,l=.1)=>{d=nrm(d);const[s,t]=bas(d);for(let i=0;i<n;i++){const g=(i+.5)/n*6.28319,p=c.map((x,j)=>x+(s[j]*Math.cos(g)+t[j]*Math.sin(g))*R);cyl(add(p,d,-l),add(p,d,l),r,r,6)}},
+PA={blue:[.035,.16,.34],green:[.07,.23,.17],grey:[.33,.36,.37],white:[.42,.43,.41],yellow:[.80,.43,.02],red:[.55,.035,.02],steel:[.60,.62,.64],dark:[.035,.036,.04],conc:[.30,.29,.27]},
+/* two rings, a gasket and bolts */
+flg=(c,d,R,th,n,br=.05)=>{d=nrm(d);const k=[COL,MAT];rnd(add(c,d,-th-.02),add(c,d,-.02),R,.03);rnd(add(c,d,.02),add(c,d,th+.02),R,.03);ink(PA.dark,6);cyl(add(c,d,-.025),add(c,d,.025),R*.86);ink(PA.steel,1);bol(c,d,R*.80,n,br,th+.09);ink(...k)},
+ped=(x,h,r)=>{ink(PA.conc,3);box(x,.12,0,1.0,.24,1.2);ink(PA.grey,0);box(x,(h-r)/2+.1,0,.16,h-r-.1,.7);box(x,h-r*.75,0,.42,.10,r*1.5)};
+const MOD={
+Pumps(){ink(PA.conc,3);box(0,.16,0,4.5,.32,1.9);ink(PA.grey,0);box(0,.42,0,4.1,.20,1.15);
+ ink(PA.blue,0);rnd([-1.95,1.32,0],[-.35,1.32,0],.60,.08,28);for(let i=0;i<26;i++){const g=i/26*6.28319,y=Math.sin(g),z=Math.cos(g);if(y<-.62)continue;obx([-1.12,1.32+y*.655,z*.655],[.70,.075,.014],[[1,0,0],[0,y,z],[0,-z,y]])}
+ ink(PA.dark,0);rnd([-2.28,1.32,0],[-1.93,1.32,0],.64,.10,28);for(let i=0;i<4;i++)tor([-2.285,1.32,0],[0,1,0],[0,0,1],.12+i*.13,.012,0,6.283,28,6);ink(PA.blue,0);box(-1.0,2.02,.18,.62,.36,.5);box(-1.15,.62,0,1.2,.24,.95);
+ ink(PA.yellow,0);lat([-.33,1.32,0],[1,0,0],[[0,.0],[0,.34],[.62,.34],[.62,0]],20);ink(PA.steel,1);cyl([.25,1.32,0],[.62,1.32,0],.13);
+ ink(PA.green,0);lat([.50,1.32,0],[1,0,0],[[0,0],[0,.36],[.12,.50],[.22,.86],[.34,.96],[.58,.96],[.70,.86],[.78,.52],[.86,.42],[1.05,.42],[1.05,0]],32);box(.95,.68,0,.62,.36,.85);ink(PA.steel,1);bol([.66,1.32,0],[1,0,0],.70,12,.04,.15);
+ ink(PA.green,0);flg([1.62,1.32,0],[1,0,0],.62,.09,8);ink(PA.grey,0);cyl([1.7,1.32,0],[2.0,1.32,0],.36);tor([2.0,.77,0],[1,0,0],[0,1,0],.55,.36,0,1.5708,10,18);cyl([2.55,.0,0],[2.55,.8,0],.36);
+ ink(PA.green,0);cyl([.94,2.1,-.35],[.94,2.62,-.35],.30);flg([.94,2.70,-.35],[0,1,0],.52,.08,8);ink(PA.grey,0);cyl([.94,2.78,-.35],[.94,3.2,-.35],.27);tor([.94,3.2,-.9],[0,0,1],[0,1,0],.55,.27,0,1.5708,10,16);cyl([.94,3.75,-.9],[.94,3.75,-1.2],.27);tor([.94,3.2,-1.2],[0,0,-1],[0,1,0],.55,.27,0,1.5708,10,16);cyl([.94,0,-1.75],[.94,3.2,-1.75],.27);
+ ink(PA.steel,1);cyl([.94,2.0,.80],[.94,2.35,.80],.03);ink(PA.white,0);rnd([.94,2.45,.76],[.94,2.45,.90],.17,.03,20);return[.45,1.7,.55]},
+Valves(){const y=1.35,r=.42;for(const s of[-1,1]){ink(PA.grey,0);cyl([s*2.35,0,0],[s*2.35,y-.6,0],r);tor([s*1.75,y-.6,0],[s,0,0],[0,1,0],.6,r,0,1.5708,10,20);cyl([s*.95,y,0],[s*1.75,y,0],r);ink(PA.conc,3);box(s*2.35,.10,0,1.3,.2,1.3);ink(PA.red,0);flg([s*.88,y,0],[1,0,0],.74,.10,10)}
+ ink(PA.red,0);lat([-.8,y,0],[1,0,0],[[0,.44],[.18,.46],[.38,.60],[.62,.70],[.98,.70],[1.22,.60],[1.42,.46],[1.6,.44]],28);lat([0,y+.3,0],[0,1,0],[[0,.52],[.55,.46],[.62,.44]],24);flg([0,y+1.0,0],[0,1,0],.64,.08,8,.045);lat([0,y+1.08,0],[0,1,0],[[0,.46],[.16,.34],[.42,.22],[.44,.0]],20);
+ for(const s of[-1,1])bar([s*.28,y+1.2,0],[s*.17,y+2.05,0],.11,.2);box(0,y+2.08,0,.56,.12,.3);ink(PA.steel,1);cyl([0,y+1.3,0],[0,y+2.85,0],.07);
+ ink(PA.red,0);const c=[0,y+2.28,0];tor(c,[1,0,0],[0,0,1],.86,.065,0,6.28319,44,12);for(let i=0;i<5;i++){const g=i*1.2566+.3;cyl([0,y+2.24,0],[Math.cos(g)*.86,y+2.28,Math.sin(g)*.86],.045,.04,8)}cyl([0,y+2.16,0],[0,y+2.36,0],.15);return[.12,y+1.25,.4]},
+Tanks(){const R=TALL?2.15:2.9,H=TALL?3.6:4.7;ink(PA.conc,3);cyl([0,0,0],[0,.22,0],R+.35,R+.35,48);ink(PA.white,0);for(let i=0;i<3;i++)lat([0,.22+i*H/3,0],[0,1,0],[[0,R+.03],[.05,R+.03],[.05,R],[H/3,R]],64);lat([0,.22+H,0],[0,1,0],[[0,R+.08],[.09,R+.08],[.09,R],[.55,.4],[.75,.38],[.75,0]],64);
+ const n=26,a0=2.75,a1=.25;ink(PA.yellow,0);let pv=null;for(let i=0;i<=n;i++){const g=mix(a0,a1,i/n),y=.35+(H-.1)*i/n,c=Math.cos(g),s=Math.sin(g);ink(PA.steel,1);obx([c*(R+.36),y,s*(R+.36)],[.34,.02,.13],[[c,0,s],[0,1,0],[-s,0,c]]);ink(PA.yellow,0);const p=[c*(R+.68),y,s*(R+.68)],t=[p[0],y+.85,p[2]];if(i%3==0)cyl(p,t,.02,.02,6);if(pv){bar(pv[0],p,.05,.16);cyl(pv[1],t,.024,.024,6);cyl(add(pv[1],[0,-.4,0]),add(t,[0,-.4,0]),.016,.016,6)}pv=[p,t]}
+ ink(PA.yellow,0);for(let i=0;i<26;i++){const g=i/26*6.28319,h=g+6.28319/26,p=[Math.cos(g)*R,H+.3,Math.sin(g)*R],q=[Math.cos(h)*R,H+.3,Math.sin(h)*R];if(i%2==0)cyl(p,add(p,[0,.75,0]),.02,.02,6);cyl(add(p,[0,.75,0]),add(q,[0,.75,0]),.022,.022,6)}
+ ink(PA.grey,0);const g=1.35,d=[Math.cos(g),0,Math.sin(g)],b=d.map(x=>x*R);cyl(add([0,.95,0],b),add([0,.95,0],d.map(x=>x*(R+.35))),.42);rnd(add([0,.95,0],d.map(x=>x*(R+.30))),add([0,.95,0],d.map(x=>x*(R+.44))),.56,.03);ink(PA.steel,1);bol(add([0,.95,0],d.map(x=>x*(R+.42))),d,.48,14,.035,.07);return[.62,1.1,R+.35]},
+Flanges(){const y=1.45,r=.62;ped(-1.75,y,r);ped(1.75,y,r);ink(PA.green,0);rnd([-2.5,y,0],[-.35,y,0],r,.02,32);rnd([.35,y,0],[2.5,y,0],r,.02,32);for(const s of[-1,1])lat([s*.75,y,0],[-s,0,0],[[0,r],[.32,.74],[.45,.78]],32);flg([0,y,0],[1,0,0],1.18,.22,16,.085);ink(PA.steel,1);for(const s of[-1,1])tor([s*2.42,y,0],[0,1,0],[0,0,1],r-.01,.03,0,6.283,30,8);return[.0,y+.6,1.0]},
+'Rust inside pipe'(){const y=1.65,R=1.12,r=.98,L=2.45,a0=1.92,a1=a0+4.30;ped(-1.7,y,R);ped(1.7,y,R);/* cut-away pipe: angle measured from the back */
+ const arc=(q,m,n)=>{const k=BV.length/11;for(let i=0;i<=n;i++){const g=a0+(a1-a0)*i/n;for(let j=0;j<=16;j++){const x=(j/16*2-1)*L,b=m<0?.05*vn(x*3+9,g*3)+.09*Math.pow(vn(x*1.4+3,g*1.7+5),3):0,z=Math.sin(g),e=Math.cos(g);put([x,y+e*(q-b),z*(q-b)],[0,e*(m<0?-1:1),z*(m<0?-1:1)])}}grd(k,n,16)};
+ ink(PA.grey,0);arc(R,1,44);ink([.3,.1,.03],7);arc(r,-1,44);ink(PA.steel,1);for(const g of[a0,a1]){const e=Math.cos(g),z=Math.sin(g),k=BV.length/11,n=g==a0?[0,z,-e]:[0,-z,e];for(const x of[-L,L])for(const q of[r,R])put([x,y+e*q,z*q],n);BI.push(k,k+1,k+2,k+1,k+3,k+2)}for(const s of[-1,1]){const k=BV.length/11;for(let i=0;i<=44;i++){const g=a0+(a1-a0)*i/44;for(const q of[r,R])put([s*L,y+Math.cos(g)*q,Math.sin(g)*q],[s,0,0])}grd(k,44,1)}
+ ink([.05,.022,.010],8);{const k=BV.length/11;for(const x of[-L,L])for(const z of[-.52,.52])put([x,y-.80,z],[0,1,0]);BI.push(k,k+1,k+2,k+1,k+3,k+2)}return[.3,y-.3,.6]},
+'Rust outside pipe'(){const y=1.75,r=.66;ped(-1.75,y,r);ped(1.75,y,r);ink([.30,.33,.31],2);const k=BV.length/11,n=48;for(let i=0;i<=n;i++){const x=(i/n*2-1)*2.75;for(let j=0;j<=36;j++){const g=j/36*6.28319,q=r-.05*Math.pow(vn(x*2.2+7,Math.sin(g)*2+Math.cos(g)*2+9),2);put([x,y+Math.cos(g)*q,Math.sin(g)*q],[0,Math.cos(g),Math.sin(g)])}}grd(k,n,36);for(const s of[-1,1]){ink([.30,.33,.31],2);flg([s*2.8,y,0],[1,0,0],.98,.12,12,.05)}
+ ink(PA.grey,0);cyl([-2.2,y+1.35,-.7],[2.2,y+1.35,-.7],.16);for(const s of[-1,1])cyl([s*1.75,0,-.7],[s*1.75,y+1.25,-.7],.06);return[-.5,y+.35,.55]},
+'Digging damage'(){/* half-buried pipe in a heap of soil */
+ ink([.17,.105,.055],4);{const k=BV.length/11,n=44,f=(i,j)=>{const x=(i/n*2-1)*2.7,z=(j/n*2-1)*1.9,e=Math.max(0,1-Math.pow(x/2.6,2)-Math.pow(z/1.8,2)),t=Math.exp(-Math.pow((z-.35)/.42,2));return[x-.5,Math.max(-.03,e*(.95+.6*vn(x*2+5,z*2+5))*(1-.70*t)+.16*(vn(x*5+9,z*5+3)-.5)*Math.min(1,e*3)-.02),z+.75]};for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const p=f(i,j),a=f(i+1,j),b=f(i-1,j),c=f(i,j+1),d=f(i,j-1);put(p,nrm(crs(add(c,d,-1),add(a,b,-1))))}grd(k,n,n);for(let i=0;i<34;i++){const x=(hs(i,3)*2-1)*2.7-.5,z=(hs(i,5)*2-1)*2+.75,s=.05+.11*hs(i,7);rnd([x,.0,z],[x+s,.02+s,z],s,s*.5,7)}}
+ ink([.62,.40,.03],0);cyl([-3.2,.42,1.1],[2.3,.42,1.1],.36,.36,28);ink(PA.dark,6);cyl([-.35,.42,1.1],[-.05,.42,1.1],.375,.375,28);
+ const Y=PA.yellow;for(const z of[-.72,.72]){ink(PA.dark,6);const c=z-1.45;rnd([.55,.36,c-.24],[.55,.36,c+.24],.36,.05,20);rnd([2.75,.36,c-.24],[2.75,.36,c+.24],.36,.05,20);box(1.65,.36,c,2.2,.70,.46);for(let i=0;i<13;i++){box(.6+i*.175,.73,c,.09,.05,.52)}ink(PA.steel,1);for(let i=0;i<5;i++)cyl([.85+i*.4,.30,c-.25],[.85+i*.4,.30,c+.25],.13,.13,12)}
+ ink(PA.dark,6);cyl([1.7,.72,-1.45],[1.7,.95,-1.45],.55);ink(Y,0);box(1.95,1.25,-1.45,2.1,.62,1.75);rnd([3.0,1.28,-2.3],[3.0,1.28,-.6],.42,.10,20);box(2.35,1.72,-1.45,1.1,.36,1.5);ink(PA.dark,0);cyl([2.6,1.8,-1.9],[2.6,2.25,-1.9],.06);
+ ink(Y,0);for(const[x,z]of[[.95,-.62],[.95,-1.28],[1.75,-.62],[1.75,-1.28]])bar([x,1.5,z],[x+(x<1?.12:0),2.62,z],.07,.07);box(1.38,2.66,-.95,1.0,.09,.82);ink([.05,.09,.11],8);obx([1.36,2.12,-.95],[.36,.48,.31],[[1,0,0],[0,1,0],[0,0,1]]);
+ ink(Y,0);const A=[1.15,1.45,-1.75],B=[-.55,3.35,-1.1],C=[-1.75,3.0,-.35],E=[-1.15,1.45,.55];bar(A,B,.24,.40);bar(B,C,.22,.36);bar(C,E,.20,.30);ink(PA.steel,1);cyl([.55,1.55,-1.6],[-.45,2.95,-1.12],.06);cyl([-.5,3.62,-1.0],[-1.75,3.3,-.35],.055);ink(PA.dark,0);cyl([.72,1.35,-1.63],[.15,2.12,-1.4],.09);for(const p of[A,B,C,E])rnd(add(p,[0,0,-.2]),add(p,[0,0,.2]),.15,.02,14);
+ ink([.42,.36,.24],0);{const k=E,a=[.45,0,.89];for(const s of[-1,1])obx([k[0]+s*.34*a[2],k[1]-.36,k[2]-s*.34*a[0]+.15],[.36,.40,.02],[[a[0]*-.6,-.8,a[2]*-.6].map(x=>x),nrm([a[0]*.8,-.6,a[2]*.8]),[a[2],0,-a[0]]]);for(let i=0;i<7;i++){const g=-1.2+i*.42,p=[0,k[1]-.36-Math.cos(g)*.42,k[2]+.15+Math.sin(g)*.42];obx([k[0]+(p[2]-k[2])*.4,p[1],p[2]],[.36,.10,.03],[[a[2],0,-a[0]],nrm([Math.cos(g)*.4,Math.sin(g),Math.cos(g)]),nrm([Math.sin(g)*.4,-Math.cos(g),Math.sin(g)])])}ink(PA.steel,1);for(let i=0;i<5;i++){const x=-.3+i*.15;bar([k[0]+x-.05,k[1]-.72,k[2]+.32],[k[0]+x-.02,k[1]-.98,k[2]+.44],.07,.05)}}
+ return[-.9,.8,1.15]},
+'Cracks and old seams'(){const y=1.75,r=.78;ped(-1.75,y,r);ped(1.75,y,r);ink([.095,.10,.115],0);rnd([-2.7,y,0],[2.7,y,0],r,.03,40);ink(PA.steel,1);for(const x of[-1.35,1.35])tor([x,y,0],[0,1,0],[0,0,1],r,.045,0,6.283,40,8);
+ /* seam along the pipe, with a crack running out of it */
+ const g=1.02,P=(x,h,q=r)=>[x,y+Math.cos(h)*q,Math.sin(h)*q];ink([.52,.50,.47],1);for(let i=0;i<108;i++){const x=-2.65+i*.049;rnd(P(x,g,r-.03),P(x+.03,g,r+.035),.058,.02,8)}
+ ink([2.6,.42,.05],5);let a=[-1.05,g+.02],s=0;for(let i=0;i<26;i++){const b=[a[0]+.085,g+.07+.55*Math.pow(i/26,1.4)+.085*(hs(i,77)-.5)];const w=.026*Math.sin((i+1)/27*3.14)+.006;bar(P(a[0],a[1],r+.004),P(b[0],b[1],r+.004),w*2,.02);if(i%5==3){const c=[b[0]+.05,b[1]+(i%2?.16:-.13)];bar(P(b[0],b[1],r+.004),P(c[0],c[1],r+.003),.016,.016)}a=b}
+ for(const x of[-2.25,2.25]){ink(PA.yellow,0);tor([x,y,0],[0,1,0],[0,0,1],r+.01,.03,0,6.283,36,6)}return[.2,y+.25,.75]}};
+const LY={wide:{Tanks:[-10.6,-8.4,.15],'Rust outside pipe':[-3.6,-7.2,.06],'Cracks and old seams':[3.5,-7.2,-.06],'Digging damage':[10.7,-7.4,-.12],Pumps:[-8.4,2.0,.20],Valves:[-2.8,2.4,.06],Flanges:[2.9,2.4,-.10],'Rust inside pipe':[8.5,2.0,-.20]},
+tall:{Tanks:[-2.9,-14.0,0],'Digging damage':[2.7,-14.0,0],'Rust outside pipe':[-2.75,-6.6,.1],'Cracks and old seams':[2.75,-6.6,-.1],Pumps:[-2.5,.2,.15],Valves:[2.65,.2,-.05],Flanges:[-2.6,6.2,.1],'Rust inside pipe':[2.65,6.2,-.1]}};
+let TALL=false,yard,back,plane,PR={},KP=[],TXN,SMT,SMF,TMT,TMF,RT,RF,RD,PT,PRC,SMM,GLO=[],VP=new Float32Array(16),EYE=[0,8,20],TP=[0,0,0],TD=[0,0,-1],TM=new Float32Array(16),tgt=[0,1.4,0],cam=null,W=0,H=0,LP=new Float32Array(18),LC=new Float32Array(18),fire=0;
+function mesh(f){BV=[];BI=[];SID=-1;f();const a=gl.createVertexArray();gl.bindVertexArray(a);const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(BV),gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,2,36]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,44,o)});const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(BI),gl.STATIC_DRAW);gl.bindVertexArray(null);return{a,n:BI.length}}
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a)}return{p,u}}
+function depth(n){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,n,n,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,a,b);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return[t,f]}
+/* painted floor: bays and the title */
+function paint(){const c=document.createElement('canvas');c.width=2048;c.height=TALL?2048:1536;const x=c.getContext('2d'),w=PRC[2],h=PRC[3],s=c.width/w,v=c.height/h,X=a=>(a-PRC[0])*s,Y=a=>(a-PRC[1])*v;x.strokeStyle='#d8a01c';x.lineWidth=.10*s;Object.values(LAY).forEach(([a,b])=>{const q=TALL?2.55:2.95,z=TALL?2.5:2.3;x.strokeRect(X(a-q),Y(b-z+.3),2*q*s,(2*z)*v)});
+ x.fillStyle='#ece6d2';x.textAlign='center';x.textBaseline='alphabetic';const t=(a,cx,z,wd,ht)=>{x.save();x.font='900 200px "Big Shoulders Display","Arial Narrow",Impact,sans-serif';const m=x.measureText(a),hh=m.actualBoundingBoxAscent;x.translate(X(cx),Y(z));x.scale(wd*s/m.width,ht*v/hh);x.fillText(a,0,0);x.restore()};
+ if(TALL){t('NIGHT ROUND',0,11.0,7.6,1.9)}else t('NIGHT ROUND',-2.6,9.9,10.6,3.7);
+ gl.activeTexture(gl.TEXTURE4);if(!PT)PT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,PT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);const e=gl.getExtension('EXT_texture_filter_anisotropic');e&&gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.activeTexture(gl.TEXTURE0)}
+let LAY,LAMPS;
+function scene(){TALL=cv.clientWidth<760;LAY=TALL?LY.tall:LY.wide;KP=[];LAMPS=TALL?[[-4.6,6.4,-3.6],[4.6,6.4,3.2]]:[[-6.3,6.6,-1.4],[6.4,6.6,-1.4]];
+ yard=mesh(()=>{N.forEach((g,i)=>{const[x,z,r]=LAY[g],k=TALL?.86:1;SID=i;at(x,0,z,r,k);const p=MOD[g](),c=XF.c,s=XF.s;KP.push([x+(p[0]*c+p[2]*s)*k,p[1]*k,z+(-p[0]*s+p[2]*c)*k])});SID=-1;at(0,0,0);
+  LAMPS.forEach(([x,y,z],i)=>{const s=x<0?1:-1;ink(PA.grey,0);cyl([x-s*1.2,0,z],[x-s*1.2,y,z],.10,.07,12);cyl([x-s*1.2,y,z],[x+s*.1,y+.12,z],.05,.05,8);ink(PA.conc,3);cyl([x-s*1.2,0,z],[x-s*1.2,.3,z],.3,.3,16);ink(PA.dark,0);obx([x,y+.14,z],[.42,.08,.17],[[1,0,0],[0,1,0],[0,0,1]]);ink([9,4.4,1.15],5);obx([x,y+.045,z],[.34,.02,.13],[[1,0,0],[0,1,0],[0,0,1]])})});
+ back=mesh(()=>{at(0,0,0);const Z=TALL?-21:-14.5;for(let x=-34;x<=34;x+=6.8){ink([.20,.22,.24],0);for(const z of[Z,Z-2.4]){box(x,4,z,.28,8,.28)}for(const y of[4.6,6.2,7.8])box(x,y,Z-1.2,.24,.28,2.7);bar([x,1,Z],[x+3.4,4.5,Z],.12,.12)}
+  [[4.95,.24,-.3,PA.white],[4.98,.27,-1.0,PA.grey],[4.92,.18,-1.6,PA.green],[4.99,.28,-2.2,PA.white],[6.62,.30,-.4,PA.grey],[6.52,.20,-1.1,PA.yellow],[6.58,.26,-1.75,PA.white],[8.2,.28,-.5,PA.white],[8.12,.20,-1.3,PA.green],[8.18,.24,-2.0,PA.grey]].forEach(([y,r,z,c])=>{ink(c.map(x=>x*.8),0);cyl([-40,y,Z+z],[40,y,Z+z],r,r,14)});
+  for(const y of[4.6,6.2,7.8]){ink([.20,.22,.24],0);bar([-36,y,Z],[36,y,Z],.10,.22)}
+  /* towers and spheres far away */
+  for(const[x,z,r,h]of[[-24,-34,1.5,19],[-19.5,-37,1.0,25],[-9,-42,1.7,16],[7,-40,1.2,28],[13,-37,1.9,17],[25,-36,1.3,22],[31,-40,2,14]]){ink([.40,.43,.46],0);lat([x,0,z],[0,1,0],[[0,r],[h*.62,r],[h*.68,r*.74],[h-.6,r*.74],[h,.1]],22);ink([.25,.27,.29],0);for(let y=4;y<h-1;y+=4.2){cyl([x,y,z],[x,y+.12,z],r+.8,r+.8,20);tor([x,y+1,z],[1,0,0],[0,0,1],r+.8,.04,0,6.283,20,5)}cyl([x+r+.3,0,z+.6],[x+r+.3,h*.9,z+.6],.22,.22,8)}
+  ink([.42,.44,.46],0);for(const x of[-32,18.6]){lat([x,1.6,-30],[0,1,0],Array.from({length:15},(_,i)=>{const g=i/14*3.14159;return[4-4*Math.cos(g),4*Math.sin(g)+.001]}),28);for(let i=0;i<6;i++){const g=i*1.047;cyl([x+3.4*Math.cos(g),0,-30+3.4*Math.sin(g)],[x+3.4*Math.cos(g),4.6,-30+3.4*Math.sin(g)],.18,.18,8)}}
+  ink([.3,.3,.32],0);cyl([-13.5,0,-46],[-13.5,30,-46],.5,.35,12)});
+ GLO=[];LAMPS.forEach(p=>GLO.push([p[0],p[1],p[2],3.4,1.05,.50,.15],[p[0],p[1],p[2],.7,1.,.75,.4]));for(const[x,y,z]of[[-24,17.5,-32],[-24,8.5,-32],[-19.5,21,-35.5],[-19.5,12.8,-35.5],[-9,12.5,-40],[7,25,-38.5],[7,17,-38.5],[7,8.5,-38.5],[13,12.7,-35],[25,17,-34.5],[25,8.6,-34.5],[31,8.5,-37.5],[-32,9.8,-27],[18.6,9.8,-27]])GLO.push([x,y,z,1.5,.72,.50,.24]);GLO.push([-19.5,25.4,-37,1.6,1.1,.08,.04],[7,28.4,-40,1.6,1.1,.08,.04],[-13.5,31.5,-46,9,1.0,.40,.08]);
+ KP.push([-13.5,30,-46]);PRC=TALL?[-7,-18,14,31]:[-16,-11,32,24];paint();
+ {const c=[0,0,TALL?-2:0],r=TALL?18:17.5,n=5,f=90,v=look(add(c,KEY,45),c);SMM=mul(new Float32Array([1/r,0,0,0,0,1/r,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]),v);gl.bindFramebuffer(gl.FRAMEBUFFER,SMF);gl.viewport(0,0,2048,2048);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);use(PR.obj,{vp:SMM,p:1});draw(yard);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}}
+function build(){PR={obj:prog(V1,F1),flo:prog(V2,F2),sky:prog(V3,F3),rain:prog(V4,F4),puf:prog(V5,F5),glo:prog(V6,F6)};
+ {const n=256,h=new Float32Array(n*n),d=new Uint8Array(n*n*4);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let a=.5,s=0,f=6;for(let o=0;o<5;o++){s+=a*vn(i/n*f+o*f,j/n*f+o*f,f);f*=2;a*=.55}h[j*n+i]=s}for(let j=0;j<n;j++)for(let i=0;i<n;i++){const g=(x,y)=>h[((y+n)%n)*n+(x+n)%n],k=(j*n+i)*4,q=x=>Math.min(255,Math.max(0,x));d[k]=q((h[j*n+i]-.51)*1.7*255+128);d[k+1]=q((g(i+1,j)-g(i-1,j))*1100+128);d[k+2]=q((g(i,j+1)-g(i,j-1))*1100+128);d[k+3]=255}
+ TXN=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,TXN);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const e=gl.getExtension('EXT_texture_filter_anisotropic');e&&gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,4)}
+ [SMT,SMF]=depth(2048);[TMT,TMF]=depth(1024);RT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,RT);gl.texStorage2D(gl.TEXTURE_2D,6,gl.RGBA8,768,448);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);RF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,RF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,RT,0);RD=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,RD);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,768,448);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,RD);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ plane=mesh(()=>{at(0,0,0);ink([0,0,0],3);const k=0;for(const z of[40,20,8,-4,-16,-40,-160])for(const x of[-140,140])put([x,0,z],[0,1,0]);grd(k,6,1)});scene();document.fonts&&document.fonts.load('900 200px "Big Shoulders Display"').then(paint)}
+function use(q,o={}){gl.useProgram(q.p);const u=q.u;gl.uniformMatrix4fv(u.uVP,false,o.vp||VP);u.uSM&&gl.uniformMatrix4fv(u.uSM,false,SMM);u.uTM&&gl.uniformMatrix4fv(u.uTM,false,TM);const e=o.q?[EYE[0],EYE[1],EYE[2]]:EYE;u.uE&&gl.uniform3fv(u.uE,o.e||e);u.uTP&&gl.uniform3fv(u.uTP,TP);u.uTD&&gl.uniform3fv(u.uTD,TD);const f=(n,x)=>u[n]&&gl.uniform1f(u[n],x);f('uT',now%1000);f('uQ',o.q||0);f('uP',o.p||0);f('uH',mode=='pick'?hov:-9);u.uN&&gl.uniform1i(u.uN,1);u.uS&&gl.uniform1i(u.uS,2);u.uS2&&gl.uniform1i(u.uS2,3);u.uPt&&gl.uniform1i(u.uPt,4);u.uR&&gl.uniform1i(u.uR,5);u.uLP&&gl.uniform3fv(u.uLP,LP);u.uLC&&gl.uniform3fv(u.uLC,LC);return u}
+const draw=m=>{gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)},bind=()=>[[1,TXN],[2,SMT],[3,TMT],[4,PT],[5,RT]].forEach(([i,t])=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)}),
+inv=m=>{const a=Array.from({length:4},(_,r)=>[...Array(4)].map((_,c)=>m[c*4+r]).concat([0,1,2,3].map(c=>+(c==r))));for(let i=0;i<4;i++){let p=i;for(let r=i;r<4;r++)if(Math.abs(a[r][i])>Math.abs(a[p][i]))p=r;[a[i],a[p]]=[a[p],a[i]];const d=a[i][i];a[i]=a[i].map(x=>x/d);for(let r=0;r<4;r++)if(r!=i){const f=a[r][i];a[r]=a[r].map((x,c)=>x-f*a[i][c])}}const o=new Float32Array(16);for(let r=0;r<4;r++)for(let c=0;c<4;c++)o[c*4+r]=a[r][c+4];return o},
+prj=(x,y,z)=>{const a=q=>VP[q]*x+VP[4+q]*y+VP[8+q]*z+VP[12+q],k=a(3);return[(a(0)/k*.5+.5)*W,(.5-a(1)/k*.5)*H,k]};
+let res=.8,ft=0,fn=0,fast=0;function tune(d){if(d<=0||d>=.12)return;ft+=d;if(++fn<24)return;const a=ft/fn;ft=fn=0;if(a>.030&&res>.45){res=Math.max(.45,res*(a>.045?.75:.87));fast=-6}else if(a<.0185&&res<1&&++fast>3){res=Math.min(1,res*1.12);fast=0}}
+const lamp=(i,p,c,k)=>{LP.set(p,i*3);LC.set(c.map(x=>x*k),i*3)};
+function frame(ms){requestAnimationFrame(frame);if(!gl||(scrollY>innerHeight&&!pub))return;const pt=now;now=ms/1e3;const dl=Math.min(.1,Math.max(0,now-pt)),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;tune(dl);if((w<760)!=TALL)scene();const dpr=Math.min(devicePixelRatio||1,1.5)*res;if(cv.width!=Math.round(w*dpr)||cv.height!=Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}if(W!=w||H!=h){cam=null;W=w;H=h}
+ if(mode=='run'){const k=Math.floor((now-t0)/YR);if(k>=YS.length)finish();else if(k!=yi)year(k)}
+ const T=now%1000,sw=still?0:1,V=TALL?.92:.62,tv=Math.tan(V/2),th=tv*w/h,fit=TALL?Math.max(1,10.3/(2*th*24)):Math.max(1,1.62/(w/h));
+ let e,c;if(TALL){e=[Math.sin(T*.2)*.3*sw,20.5*fit,21*fit];c=[0,0,mode=='end'?-10.4:mode=='run'?-3.8:-2.6];}else{e=[Math.sin(T*.16)*.9*sw,(mode=='end'?8.2:10.6)*fit,22.6*fit];c=[Math.sin(T*.16)*.2*sw,mode=='end'?4.9:mode=='run'?2.3:.75,0]}
+ const go=[...e,...c];if(!cam)cam=go;else{const q=1-Math.exp(-dl*1.8);cam=cam.map((x,i)=>x+(go[i]-x)*q)}EYE=cam.slice(0,3);const V0=look(EYE,cam.slice(3)),P=per(th,tv,.6,260);VP=mul(P,V0);
+ /* torch follows the pointer, the hovered tag, or sweeps by itself */
+ let g;const sp=N.length,walk=T*.42,iw=Math.floor(walk)%sp,fr=ss(.25,1,walk%1),mid=i=>{const q=KP[i];return[q[0],Math.max(.9,q[1]*.85),q[2]]};if(mode=='run'||mode=='end'){const a=mid(picks[0]??0),i=Math.floor(T*.8)%3;g=mid(picks[i]??0)}else if(hov>=0&&!aim)g=mid(hov);else if(aim)g=ray(aim);else{const a=mid(iw),b=mid((iw+1)%sp);g=a.map((x,i)=>mix(x,b[i],fr))}
+ if(still&&!aim&&hov<0)g=mid(1);{const q=1-Math.exp(-dl*(aim||hov>=0?14:3.2));tgt=tgt.map((x,i)=>x+(g[i]-x)*q)}
+ const rx=[V0[0],V0[4],V0[8]],uy=[V0[1],V0[5],V0[9]];TP=add(add(EYE,rx,TALL?.6:2.4),uy,-1.0);TD=nrm(add(tgt,TP,-1));TM=mul(per(.19,.19,5,90),look(TP,tgt));
+ /* lights */
+ LAMPS.forEach((p,i)=>lamp(i,p,[1,.50,.155],TALL?46:62));for(let i=0;i<3;i++){const p=picks[i];if(p==null)lamp(2+i,[0,-9,0],[0,0,0],0);else{const q=LAY[N[p]];lamp(2+i,[q[0]+1.1,3.9,q[1]+2.5],[.92,1,.98],7)}}
+ for(let i=0;i<8;i++){if(mode=='run'){FI[i]*=Math.exp(-dl*1.0)}}FI[8]=1.5;let b=0;for(let i=1;i<8;i++)if(FI[i]>FI[b])b=i;fire+=((FI[b]>.05?FI[b]:0)-fire)*Math.min(1,dl*10);lamp(5,add(KP[b],[0,.8,.4]),[1,.42,.09],fire*(30+9*Math.sin(T*31)+6*Math.sin(T*47)));
+ bind();gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.activeTexture(gl.TEXTURE0);
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,TMF);gl.viewport(0,0,1024,1024);gl.clear(gl.DEPTH_BUFFER_BIT);use(PR.obj,{vp:TM,p:1});draw(yard);gl.bindTexture(gl.TEXTURE_2D,TMT);
+ /* mirror pass for the wet floor */
+ const IV=inv(VP);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,RF);gl.viewport(0,0,768,448);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);const ME=[EYE[0],-EYE[1],EYE[2]];use(PR.obj,{q:1,e:ME});draw(yard);draw(back);{const u=use(PR.sky,{q:1});gl.uniformMatrix4fv(u.uI,false,IV);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)}
+ /* fire and lamps shine in the floor too */
+ const MV=VP.slice();for(let i=4;i<8;i++)MV[i]=-MV[i];const glow=(vp,dm)=>{gl.enable(gl.BLEND);gl.depthMask(false);gl.bindVertexArray(null);{const u=use(PR.puf,{vp});gl.uniform3fv(u.uK,KP.flat());gl.uniform1fv(u.uA,SH);gl.uniform1fv(u.uF,FI);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,9*40)}{const u=use(PR.glo,{vp});gl.uniform4fv(u.uG,GLO.flatMap(x=>x.slice(0,4)));gl.uniform3fv(u.uGC,GLO.flatMap(x=>x.slice(4)));gl.blendFunc(gl.ONE,gl.ONE);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,GLO.length)}gl.depthMask(true);gl.disable(gl.BLEND)};glow(MV);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,RT);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);use(PR.obj);draw(yard);draw(back);{const u=use(PR.flo);gl.uniform4fv(u.uPr,PRC);gl.uniform2f(u.uZ,cv.width,cv.height);draw(plane)}{const u=use(PR.sky);gl.uniformMatrix4fv(u.uI,false,IV);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)}
+ glow();gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);use(PR.rain);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,still?0:1300);gl.depthMask(true);gl.disable(gl.BLEND);
+ TB.forEach((b,i)=>{const[x,z]=LAY[N[i]],p=z<(TALL?-20:0)?prj(x,.75,z+1.5):prj(x,0,z+(TALL?1.9:2.1));const hw=b.offsetWidth/2+6;b.style.transform=`translate(${Math.min(w-hw,Math.max(hw,p[0])).toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%) rotate(${(i%2?1:-1)*1.2}deg)`})}
+/* pointer to a point in the yard */
+function ray(a){const I=inv(VP),x=a[0]/W*2-1,y=1-a[1]/H*2,f=z=>{const v=[0,1,2,3].map(r=>I[r]*x+I[4+r]*y+I[8+r]*z+I[12+r]);return v.slice(0,3).map(q=>q/v[3])},p=f(-1),d=nrm(add(f(1),p,-1));let k=d[1]<-.02?-p[1]/d[1]:60;k=Math.min(k,60);const g=add(p,d,k);if(g[2]<-14)return add(p,d,(-14-p[2])/d[2]);return g}
+const hit=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,m=1e9;N.forEach((g,i)=>{const[a,z]=LAY[g],p=prj(a,1.4,z),q=prj(a+2.6,1.4,z),R=Math.abs(q[0]-p[0]),d=Math.hypot((p[0]-x)/R,(p[1]-y)/(R*.75));if(d<1&&d<m){m=d;b=i}});return b};
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect();aim=[e.clientX-r.left,e.clientY-r.top];if(mode!='pick')return;hov=hit(e);cv.style.cursor=hov<0?'':'pointer'};cv.onpointerleave=()=>{aim=null;hov=-1};cv.onclick=e=>{const i=hit(e);if(i>=0)tap(i)};
+if(gl){W=cv.clientWidth;H=cv.clientHeight;build();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();st.classList.add('no')})}else st.classList.add('no');
+show();requestAnimationFrame(frame);
+window.demo={frame,tap,start,finish,reset,next:()=>$('#next').click(),pub:v=>pub=v,hover:i=>hov=i,state:()=>({mode,picks,res,yi,tris:gl&&(yard.n+back.n)/3})};
+</script>
+</body>
+</html>
