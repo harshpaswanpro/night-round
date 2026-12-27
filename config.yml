@@ -1,0 +1,5 @@
+# Everything you can change without touching code
+big_leak_usd: 1000000     # total cost, in today's dollars, that makes a leak "big"
+tags: 3                   # how many equipment groups you can inspect
+first_test_year: 2015     # rank on the years before this, then watch the years after
+scene: [Pumps, Valves, Tanks, Flanges, Rust inside pipe, Rust outside pipe, Digging damage, Cracks and old seams]
