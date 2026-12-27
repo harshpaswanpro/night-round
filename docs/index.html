@@ -70,7 +70,7 @@ svg text{font-family:Barlow,"Segoe UI",sans-serif;font-weight:600}
 footer{max-width:1120px;margin:clamp(70px,9vw,120px) auto 0;padding:0 24px 80px}
 footer .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-bottom:26px;font-weight:600}
 footer .btn{background:var(--ink);color:#fff}footer .btn:hover{background:#275260}footer p{max-width:46em}
-@media(max-width:760px){
+@media(max-width:900px){
 nav{display:none}#ask{left:16px;right:16px;top:12px}#ask .q{font-size:1.22rem}#ask .s{font-size:.95rem}
 #tags button{font-size:.92rem;padding:6px 10px 7px 27px;min-height:44px;background-position:-3px 0,0 0}
 #tags i{margin-left:.35em}#go{bottom:16px;right:16px;left:16px}#go .btn{width:100%}#clock{left:16px}#clock .big{font-size:5.4rem}#clock p{font-size:1.12rem;margin-top:.35em}
@@ -78,7 +78,7 @@ nav{display:none}#ask{left:16px;right:16px;top:12px}#ask .q{font-size:1.22rem}#a
 #out h2{font-size:1.6rem}#out p{font-size:1rem;line-height:1.35}
 .hund{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.job li{grid-template-columns:1fr}
 }
-@media(max-height:700px) and (min-width:761px){#out p{font-size:1rem;margin-top:.3em}#out .btn{padding:9px 20px}#tags button{font-size:.95rem;min-height:34px}#go{bottom:14px}}
+@media(max-height:700px) and (min-width:901px){#out p{font-size:1rem;margin-top:.3em}#out .btn{padding:9px 20px}#tags button{font-size:.95rem;min-height:34px}#go{bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -127,7 +127,7 @@ $('#c5').innerHTML=[['Digging damage',`${G['Digging damage'].big_leaks} big leak
 /* ---------- the round ---------- */
 const st=$('#yard'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,YR=1.05;
 let mode='pick',picks=[],hov=-1,now=performance.now()/1e3,t0=0,yi=-1,pub=0,data=false;
-$('#tags').innerHTML=N.map((g,i)=>`<button data-i="${i}" aria-pressed="false">${innerWidth<760&&SHORT[g]||nm(g)}<i></i></button>`).join('');
+$('#tags').innerHTML=N.map((g,i)=>`<button data-i="${i}" aria-pressed="false">${innerWidth<=900&&SHORT[g]||nm(g)}<i></i></button>`).join('');
 const TB=[...document.querySelectorAll('#tags button')],GO=$('#go button');
 const big=(i,k)=>YS.slice(0,k).reduce((a,y)=>a+O.by_year[N[i]][y][1],0),SH=new Float32Array(9),FI=new Float32Array(9);
 function show(){TB.forEach((b,i)=>b.setAttribute('aria-pressed',picks.includes(i)));const k=3-picks.length;GO.disabled=k>0;GO.textContent=k==3?'Pick three tags to start':k>0?`${k} tag${k>1?'s':''} left`:'Start the night'}
@@ -289,7 +289,7 @@ function paint(){const c=document.createElement('canvas');c.width=2048;c.height=
  if(TALL){t('NIGHT ROUND',0,11.0,7.6,1.9)}else t('NIGHT ROUND',-2.6,9.9,10.6,3.7);
  gl.activeTexture(gl.TEXTURE4);if(!PT)PT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,PT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);const e=gl.getExtension('EXT_texture_filter_anisotropic');e&&gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.activeTexture(gl.TEXTURE0)}
 let LAY,LAMPS;
-function scene(){TALL=cv.clientWidth<760;LAY=TALL?LY.tall:LY.wide;KP=[];LAMPS=TALL?[[-4.6,6.4,-3.6],[4.6,6.4,3.2]]:[[-6.3,6.6,-1.4],[6.4,6.6,-1.4]];
+function scene(){TALL=cv.clientWidth<=900&&cv.clientWidth<cv.clientHeight*.85;LAY=TALL?LY.tall:LY.wide;KP=[];LAMPS=TALL?[[-4.6,6.4,-3.6],[4.6,6.4,3.2]]:[[-6.3,6.6,-1.4],[6.4,6.6,-1.4]];
  yard=mesh(()=>{N.forEach((g,i)=>{const[x,z,r]=LAY[g],k=TALL?.86:1;SID=i;at(x,0,z,r,k);const p=MOD[g](),c=XF.c,s=XF.s;KP.push([x+(p[0]*c+p[2]*s)*k,p[1]*k,z+(-p[0]*s+p[2]*c)*k])});SID=-1;at(0,0,0);
   LAMPS.forEach(([x,y,z],i)=>{const s=x<0?1:-1;ink(PA.grey,0);cyl([x-s*1.2,0,z],[x-s*1.2,y,z],.10,.07,12);cyl([x-s*1.2,y,z],[x+s*.1,y+.12,z],.05,.05,8);ink(PA.conc,3);cyl([x-s*1.2,0,z],[x-s*1.2,.3,z],.3,.3,16);ink(PA.dark,0);obx([x,y+.14,z],[.42,.08,.17],[[1,0,0],[0,1,0],[0,0,1]]);ink([9,4.4,1.15],5);obx([x,y+.045,z],[.34,.02,.13],[[1,0,0],[0,1,0],[0,0,1]])})});
  back=mesh(()=>{at(0,0,0);const Z=TALL?-21:-14.5;for(let x=-34;x<=34;x+=6.8){ink([.20,.22,.24],0);for(const z of[Z,Z-2.4]){box(x,4,z,.28,8,.28)}for(const y of[4.6,6.2,7.8])box(x,y,Z-1.2,.24,.28,2.7);bar([x,1,Z],[x+3.4,4.5,Z],.12,.12)}
